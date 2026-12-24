@@ -8,10 +8,28 @@ CLAUDE.md                  # instruction của dự án
 .env.example               # tên biến môi trường
 .claude/
   settings.json            # permission và hook
+  skills/feature/          # điều phối cả đội làm một tính năng
   skills/plan-task/        # lên phương án, chờ duyệt rồi mới code
-  agents/code-reviewer.md  # review độc lập trước khi commit
+  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc
   hooks/                   # chặn đọc và sửa file secret
 ```
+
+## Đội coworker
+
+| Vai | Việc | Sửa code |
+|---|---|---|
+| Bạn | Đưa yêu cầu, duyệt phương án, merge | |
+| `ba` | Phạm vi, tiêu chí nghiệm thu | Không |
+| `tech-lead` | Giải pháp, chia task | Không |
+| `dev` | Code, test | Có |
+| `code-reviewer` | Soát lỗi, bảo mật, độ đơn giản | Không |
+| `qc` | Kiểm thử theo tiêu chí nghiệm thu | Không |
+
+Gõ `/feature <mô tả>` để chạy cả luồng: BA, Tech Lead, **bạn duyệt**, Dev, Reviewer cùng QC, **bạn merge**. Bàn giao được ghi trong `docs/tasks/`.
+
+Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
+
+`code-reviewer` và `qc` có quyền chạy Bash để xem diff và chạy test, nên việc không sửa file của hai vai này dựa vào chỉ dẫn, không bị chặn cứng.
 
 ## Cấu hình GitHub (một lần)
 
