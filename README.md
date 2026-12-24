@@ -25,7 +25,7 @@ CLAUDE.md                  # instruction của dự án
 | `code-reviewer` | Soát lỗi, bảo mật, độ đơn giản | Không |
 | `qc` | Kiểm thử theo tiêu chí nghiệm thu | Không |
 
-Gõ `/feature <mô tả>` để chạy cả luồng: BA, Tech Lead, **bạn duyệt**, Dev, Reviewer cùng QC, **bạn merge**. Bàn giao được ghi trong `docs/tasks/`.
+Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, **bạn merge**. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Bàn giao được ghi trong `docs/tasks/`.
 
 Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
