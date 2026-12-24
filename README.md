@@ -11,23 +11,25 @@ stacks/                    # các bộ tech để chọn
   stack.md                 # tech đang dùng: stack, lệnh, cấu trúc, ràng buộc
   settings.json            # permission và hook
   skills/feature/          # điều phối cả đội làm một tính năng
-  skills/plan-task/        # lên phương án, chờ duyệt rồi mới code
+  skills/<skill của vai>/  # quy trình làm việc của từng vai
   agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc
   hooks/                   # chặn đọc và sửa file secret
 ```
 
 ## Đội coworker
 
-| Vai | Việc | Sửa code |
-|---|---|---|
-| Bạn | Đưa yêu cầu, duyệt phương án, merge | |
-| `ba` | Phạm vi, tiêu chí nghiệm thu | Không |
-| `tech-lead` | Giải pháp, chia task | Không |
-| `dev` | Code, test | Có |
-| `code-reviewer` | Soát lỗi, bảo mật, độ đơn giản | Không |
-| `qc` | Kiểm thử theo tiêu chí nghiệm thu | Không |
+| Vai | Skill | Việc | Sửa code |
+|---|---|---|---|
+| Bạn | | Đưa yêu cầu, duyệt phương án, merge | |
+| `ba` | `write-requirements` | Phạm vi, tiêu chí nghiệm thu | Không |
+| `tech-lead` | `design-solution` | Giải pháp, chia task | Không |
+| `dev` | `implement-task` | Code, test | Có |
+| `code-reviewer` | `review-checklist` | Soát lỗi, bảo mật, độ đơn giản | Không |
+| `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu | Không |
 
 Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, **bạn merge**. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
+
+**Agent** giữ vai, quyền và ai hỏi ai. **Skill** giữ quy trình và mẫu kết quả, nên sửa cách làm việc thì sửa skill. Có thể gọi thẳng skill trong phiên chính, ví dụ `/write-requirements thêm đăng nhập`.
 
 Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
