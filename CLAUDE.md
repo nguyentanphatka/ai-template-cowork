@@ -4,16 +4,8 @@
 
 ## Dự án
 - Mục tiêu: TODO
-- Stack: TODO
 
-## Lệnh
-- Cài đặt: TODO
-- Chạy local: TODO
-- Test: TODO
-- Lint và build: TODO
-
-## Cấu trúc
-- TODO: thư mục chính và trách nhiệm của nó
+@.claude/stack.md
 
 ## Quy tắc
 - Theo YAGNI, KISS, DRY. Không viết code cho nhu cầu chưa có.

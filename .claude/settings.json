@@ -6,6 +6,7 @@
     ],
     "deny": [
       "Read(./.env)",
+      "Read(./.dev.vars)",
       "Read(./.env.local)",
       "Read(./.env.*.local)",
       "Read(./.env.production)"
