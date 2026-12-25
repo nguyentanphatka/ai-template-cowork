@@ -1,6 +1,7 @@
 ---
 name: security-tester
 description: Kiểm bảo mật trên ứng dụng đang chạy ở local, gồm phân quyền, input, phiên đăng nhập, thư viện và key lộ. Dùng sau khi QC đạt, khi thay đổi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 skills:
   - security-test

@@ -1,6 +1,7 @@
 ---
 name: code-reviewer
 description: Review thay đổi code về tính đúng đắn, bảo mật, hiệu năng và độ đơn giản. Dùng sau khi code xong, trước khi commit hoặc mở PR.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 skills:
   - review-checklist
