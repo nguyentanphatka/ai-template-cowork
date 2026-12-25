@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-# Chốt duyệt. Chỉ mở khi người dùng tự gõ đúng một tin nhắn APPROVED (viết hoa, không kèm chữ khác).
-#   record: hook UserPromptSubmit. Nhận được APPROVED thì ghi mã nội dung của các mục đang "(Chờ duyệt)".
+# Chốt duyệt. Chỉ mở khi người dùng tự gõ đúng một tin nhắn APPROVED, không kèm chữ khác, hoa thường đều được.
+#   record: hook UserPromptSubmit. Nhận được APPROVED thì ghi mã nội dung của mục đang "(Chờ duyệt)".
 #   check:  hook PreToolUse. Chặn gọi vai làm tiếp khi mục cần thiết chưa duyệt hoặc đã bị sửa sau khi duyệt,
-#           và chặn lệnh shell chạm vào nhật ký duyệt hoặc chính script này.
-cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+#           chặn lệnh chạm vào nhật ký duyệt, và chặn AI tự gửi hoặc hẹn giờ một tin nhắn APPROVED.
+cd "${CLAUDE_PROJECT_DIR:-.}" || exit 1
 log=.claude/approvals.log
 input=$(cat)
 
 field() { printf '%s' "$input" | sed -nE 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"(([^"\\]|\\.)*)".*/\1/p' | head -n 1; }
-has() { grep -qE "^## $2 \($3\)" "$1"; }
-# Mã nội dung của một mục, không tính dòng tiêu đề, dòng trích lời duyệt và dòng trống.
-sum() { awk -v h="## $2 (" 'index($0, "## ") == 1 { on = (index($0, h) == 1); next } on && !/^> Duyệt:/ && NF' "$1" | cksum | tr ' ' '-'; }
+block() { echo "$1" >&2; exit 2; }
+# Nội dung của một mục, không tính dòng tiêu đề, dòng trích lời duyệt và dòng trống.
+section() { awk -v h="## $2 (" 'index($0, "## ") == 1 { on = (index($0, h) == 1); next } on && !/^> Duyệt:/ && NF' "$1"; }
+key() { echo "$1|$2|$(section "$1" "$2" | cksum | tr ' ' '-')"; }
+names() { grep -oE "^## (Tài liệu|Giao diện|Bổ sung [0-9]+) \($2\)" "$1" | sed -E 's/^## (.*) \(.*/\1/'; }
+approved() { grep -qxF "$(key "$1" "$2")" "$log" 2>/dev/null; }
 
 if [ "$1" = record ]; then
-  text=$(field prompt | sed -E 's/\\[nrt]/ /g; s/^[[:space:]]+//; s/[[:space:]]+$//')
+  text=$(field prompt | sed -E 's/\\[nrt]/ /g; s/^[[:space:]]+//; s/[[:space:]]+$//' | tr '[:lower:]' '[:upper:]')
   [ "$text" = APPROVED ] || exit 0
   pending=()
   for file in docs/tasks/*.md; do
     [ -f "$file" ] || continue
-    for name in "Yêu cầu" "Giao diện" "Thiết kế"; do
-      has "$file" "$name" "Chờ duyệt" && pending+=("$file|$name|$(sum "$file" "$name")")
-    done
+    while IFS= read -r name; do pending+=("$(key "$file" "$name")"); done < <(names "$file" "Chờ duyệt")
   done
   case ${#pending[@]} in
     0) echo "Có APPROVED nhưng không có mục nào đang Chờ duyệt. Chưa ghi nhận gì." ;;
@@ -32,30 +33,39 @@ fi
 
 case "$(field tool_name)" in
   Bash|PowerShell)
-    printf '%s' "$input" | grep -qE 'approvals\.log|approval-gate' || exit 0
-    echo "Không được chạm vào nhật ký duyệt hoặc chốt duyệt bằng lệnh. Chỉ người dùng gõ APPROVED mới mở được chốt." >&2
-    exit 2 ;;
+    printf '%s' "$input" | grep -qE 'approvals\.log|approval-gate' &&
+      block "Không được chạm vào nhật ký duyệt hoặc chốt duyệt bằng lệnh. Chỉ người dùng gõ APPROVED mới mở được chốt."
+    printf '%s' "$input" | sed -E 's/\\[nrt]/ /g' | grep -qE '(^|[^A-Za-z0-9_./-])claude[[:space:]].*[Aa][Pp][Pp][Rr][Oo][Vv][Ee][Dd]' &&
+      block "Không được chạy phiên Claude khác để tự gửi APPROVED. Chỉ người dùng được gõ."
+    exit 0 ;;
+  Agent|Task) ;;
+  *)
+    printf '%s' "$input" | sed -E 's/\\[nrt]/ /g' | grep -qiE ':[[:space:]]*"[[:space:]]*approved[[:space:]]*"' &&
+      block "Không được gửi hoặc hẹn giờ tin nhắn APPROVED. Chỉ người dùng được gõ."
+    exit 0 ;;
 esac
 
 role=$(field subagent_type)
 case "$role" in
-  ui-designer) need="Yêu cầu" ;;
-  tech-lead) need="Yêu cầu|Giao diện" ;;
-  dev) need="Yêu cầu|Giao diện|Thiết kế" ;;
+  ui-designer|dev|code-reviewer|qc|ui-reviewer|perf-tester|security-tester) ;;
   *) exit 0 ;;
 esac
 
 file=$(field prompt | grep -oE 'docs/tasks/[^/ "\\]+\.md' | head -n 1)
-if [ -z "$file" ] || [ ! -f "$file" ]; then
-  echo "Chưa gọi được $role: lời giao việc phải nêu đường dẫn file task docs/tasks/<ten-ngan>.md đang có." >&2
-  exit 2
+if [ -z "$file" ]; then
+  # Vai kiểm được gọi lẻ, không gắn với tính năng nào.
+  case "$role" in ui-designer|dev) ;; *) exit 0 ;; esac
 fi
+[ -f "$file" ] || block "Chưa gọi được $role: lời giao việc phải nêu đường dẫn file task docs/tasks/<ten-ngan>.md đang có."
 
-IFS='|'
-for name in $need; do
-  has "$file" "$name" "Bỏ qua" && [ "$name" = "Giao diện" ] && continue
-  if ! grep -qxF "$file|$name|$(sum "$file" "$name")" "$log" 2>/dev/null; then
-    echo "Chưa gọi được $role: mục $name trong $file chưa được người dùng duyệt, hoặc đã bị sửa sau khi duyệt. Trình lại ý hiểu, đặt tiêu đề \"## $name (Chờ duyệt)\" rồi KẾT THÚC LƯỢT, chờ người dùng tự gõ APPROVED. Không tự duyệt thay." >&2
-    exit 2
-  fi
-done
+need() {
+  approved "$file" "$1" ||
+    block "Chưa gọi được $role: mục $1 trong $file chưa được người dùng duyệt, hoặc đã bị sửa sau khi duyệt. Trình lại, đặt tiêu đề \"## $1 (Chờ duyệt)\" rồi KẾT THÚC LƯỢT, chờ người dùng tự gõ APPROVED. Không tự duyệt thay."
+}
+
+need "Tài liệu"
+[ "$role" = ui-designer ] && exit 0
+section "$file" "Tài liệu" | grep -qE 'Bản nháp giao diện:[*` ]*không cần' || need "Giao diện"
+# Bổ sung còn chờ thì các vai vẫn làm tiếp phần khác. Bổ sung ghi Đã duyệt thì phải có APPROVED thật.
+while IFS= read -r name; do need "$name"; done < <(names "$file" "Đã duyệt" | grep '^Bổ sung')
+exit 0

@@ -21,7 +21,10 @@
       "Read(~/.aws/**)",
       "Bash(printenv *)",
       "Bash(env)",
-      "Edit(.claude/approvals.log)"
+      "Edit(.claude/approvals.log)",
+      "Bash(gh pr merge*)",
+      "Bash(gh api */merge*)",
+      "Bash(gh api *mergePullRequest*)"
     ]
   },
   "hooks": {
@@ -36,11 +39,12 @@
         ]
       },
       {
-        "matcher": "Agent|Task|Bash|PowerShell",
+        "matcher": "^(Agent|Task|Bash|PowerShell|SendMessage|CronCreate|ScheduleWakeup|RemoteTrigger|mcp__.*(trigger|send_later|schedul).*)$",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/approval-gate.sh\" check"
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/approval-gate.sh\" check",
+            "onFailure": "block"
           }
         ]
       }

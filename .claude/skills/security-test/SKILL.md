@@ -11,7 +11,7 @@ description: Kiểm bảo mật trên ứng dụng của dự án đang chạy �
 
 ## 1. Lập danh sách
 
-Từ diff của nhánh, liệt kê endpoint, form, upload và tham số bị ảnh hưởng. Ghi ai được phép dùng, theo yêu cầu đã duyệt. Yêu cầu không nói rõ ai được phép thì hỏi BA.
+Từ diff của nhánh, liệt kê endpoint, form, upload và tham số bị ảnh hưởng. Ghi ai được phép dùng, theo Tài liệu đã duyệt. Tài liệu không nói rõ ai được phép thì hỏi BA.
 
 Chuẩn bị tài khoản test: A và B cùng quyền thường, C quyền cao hơn.
 

@@ -15,7 +15,7 @@ Chưa chọn. Chép một bộ có sẵn từ `stacks/` hoặc tự điền các
 - Xem query plan: TODO
 - Quét thư viện: TODO, ví dụ `npm audit --audit-level=high` hoặc `dotnet list package --vulnerable --include-transitive`
 - Staging được phép kiểm: không có. Chỉ ghi hệ thống của dự án này.
-- Ngưỡng riêng: không có. Mặc định nằm trong skill `perf-test`.
+- Ngưỡng: không có. Chưa có số thì Tech Lead đề xuất, người dùng chốt trong Tài liệu.
 
 ## Cấu trúc
 - TODO: thư mục chính và trách nhiệm của nó
