@@ -12,3 +12,4 @@ id_ed25519*
 credentials.json
 .claude/settings.local.json
 docs/tasks/*/
+.claude/approvals.log

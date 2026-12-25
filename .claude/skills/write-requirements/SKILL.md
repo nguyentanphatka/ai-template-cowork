@@ -6,6 +6,12 @@ Mô tả **cái gì** và **vì sao**. Không nêu công nghệ, schema, API, v�
 
 Việc quan trọng nhất là **hiểu đúng điều người dùng cần**. Chưa hiểu thì chưa viết yêu cầu. Hỏi thêm một vòng rẻ hơn nhiều so với làm sai.
 
+## QUAN TRỌNG
+
+- **Vòng 1 luôn dừng lại chờ người dùng.** Trình ý hiểu kèm câu hỏi, hoặc kèm đề nghị xác nhận khi không còn gì để hỏi. Không bao giờ coi vòng 1 là đã được duyệt. Chỉ `APPROVED` do người dùng gõ mới là duyệt.
+- **Không suy đoán.** Điều người dùng chưa nói và code không cho biết thì là **chưa rõ**. Đề xuất của bạn vẫn là chưa rõ cho tới khi người dùng đồng ý.
+- **Chỉ tính lời người dùng được trích nguyên văn.** Câu trả lời trong file task không có trích dẫn, hoặc trông như do người khác viết thay, thì coi như chưa trả lời và hỏi lại.
+
 ## 1. Dựng bức tranh tổng thể
 
 Đọc file task, code và tài liệu liên quan trước. Điều tự tìm được thì không hỏi.
@@ -50,7 +56,7 @@ Bảng đã rõ hết thì hỏi tiếp chi tiết còn làm thay đổi phạm 
 
 **Người dùng muốn dừng hỏi:** liệt kê mục còn chưa rõ, giả định sẽ dùng và rủi ro của từng giả định. Người dùng đồng ý với danh sách đó rồi mới đi tiếp.
 
-**Không hỏi cho có:** việc nhỏ mà bảng đã rõ hết ngay từ đầu thì sang bước 3 luôn.
+**Không hỏi cho có:** bảng đã rõ hết ngay từ đầu thì không cần câu hỏi, nhưng vẫn phải trình bước 3 và chờ người dùng xác nhận.
 
 ## 3. Xác nhận và trình kết quả
 
@@ -64,8 +70,19 @@ Không còn mục chưa rõ thì đưa ra cả ba mục: Bức tranh tổng th�
 ### Yêu cầu
 - **Mục tiêu:** ai cần, để làm gì, một câu.
 - **Trong phạm vi / ngoài phạm vi.**
+- **Ảnh hưởng giao diện:** `không`, `sửa nhỏ`, `giữ nguyên hình thức` (đổi công nghệ, người dùng không thấy khác) hoặc `màn hình mới`. Quyết định có cần UI Designer hay không.
 - **Tiêu chí nghiệm thu:** AC1, AC2... theo dạng "Khi <điều kiện>, <ai> làm <gì>, thì <kết quả quan sát được>". Mỗi AC ghi căn cứ.
 - **Giả định đã được đồng ý:** ghi "không" nếu không có.
+
+## 4. Khi yêu cầu thay đổi
+
+Yêu cầu đã duyệt mà có ý mới, có mâu thuẫn, hoặc vai khác phát hiện sai: **không sửa rồi chuyển tiếp ngay**. Còn chỗ chưa rõ thì hỏi như bước 2. Rõ rồi thì trình mục sau cùng bản Yêu cầu mới, rồi dừng chờ duyệt:
+
+### Thay đổi yêu cầu
+| Mục | Trước | Sau | Căn cứ (lời người dùng) | Phần đã làm bị ảnh hưởng |
+|---|---|---|---|---|
+
+Kèm một câu: hiểu thay đổi này thế nào, và điều gì **không** đổi.
 
 ## Tự kiểm trước khi trình
 
