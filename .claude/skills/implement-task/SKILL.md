@@ -2,7 +2,7 @@
 description: Code và viết test theo thiết kế đã được duyệt, rồi ghi chú bàn giao. Dùng khi thiết kế đã duyệt, hoặc khi sửa lỗi do reviewer và QC báo.
 ---
 
-1. **Kiểm tra đầu vào:** thiết kế phải được duyệt. Đọc thiết kế và code quanh chỗ sẽ sửa, theo đúng quy ước đang có.
+1. **Kiểm tra đầu vào:** thiết kế phải được duyệt. Đọc thiết kế và code quanh chỗ sẽ sửa, theo đúng quy ước đang có. File task đã có mục Thực hiện thì làm tiếp từ task còn dở, không làm lại từ đầu.
 2. **Làm từng task theo thứ tự.** Với mỗi task:
    - Viết test cho AC khi test được. Sửa lỗi thì viết test tái hiện lỗi trước.
    - Viết code nhỏ nhất làm test đạt.

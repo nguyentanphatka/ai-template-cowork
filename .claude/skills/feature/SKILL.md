@@ -19,7 +19,7 @@ Trả lời câu hỏi **không** phải là duyệt. Im lặng cũng không ph�
 
 Chỉ `ba` và `tech-lead` hỏi và xác nhận với người dùng. `dev`, `code-reviewer` và `qc` hỏi hai vai đó.
 
-- Agent trả về `Câu hỏi cho BA` hoặc `Câu hỏi cho Tech Lead`: ghi vào file task, gọi đúng vai để trả lời, ghi câu trả lời, rồi gọi lại agent đã hỏi. Không chuyển cho người dùng và không tự trả lời.
+- Agent trả về `Câu hỏi cho BA` hoặc `Câu hỏi cho Tech Lead`: ghi vào file task cùng mục Thực hiện nếu có, gọi đúng vai để trả lời, ghi câu trả lời, rồi tiếp tục chính agent đã hỏi (resume) để giữ ngữ cảnh. Không resume được mới gọi agent mới. Không chuyển cho người dùng và không tự trả lời.
 - `ba` hoặc `tech-lead` không đủ căn cứ, hoặc câu trả lời làm thay đổi nội dung đã duyệt: chạy vòng làm rõ với người dùng, duyệt lại mục đó rồi mới làm tiếp.
 
 ## Các bước

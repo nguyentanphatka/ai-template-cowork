@@ -3,17 +3,18 @@
 Toàn bộ config AI nằm trong repo này. Clone về là dùng, không cần cài plugin.
 
 ```
-CLAUDE.md                  # mục tiêu và quy tắc chung, không phụ thuộc tech
+CLAUDE.md                  # mục tiêu của dự án
 .mcp.json                  # MCP server dùng chung
 .env.example               # tên biến môi trường
 stacks/                    # các bộ tech để chọn
 .claude/
   stack.md                 # tech đang dùng: stack, lệnh, cấu trúc, ràng buộc
   settings.json            # permission và hook
+  rules/core.md            # quy tắc chung và quy tắc secret, không phụ thuộc tech
   skills/feature/          # điều phối cả đội làm một tính năng
   skills/<skill của vai>/  # quy trình làm việc của từng vai
   agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc
-  hooks/                   # chặn đọc và sửa file secret
+  hooks/                   # chặn ghi key thật vào code hoặc lệnh
 ```
 
 ## Đội coworker
@@ -44,6 +45,7 @@ cp -R stacks/rust-cloudflare/.claude/. .claude/
 cat stacks/rust-cloudflare/gitignore >> .gitignore
 ```
 
+- **Chọn xong thì xoá `stacks/`.** Skill nằm trong đó có thể tự nạp khi Claude đọc file, gây trùng. Cần lại thì chạy `git checkout template/main -- stacks` (thêm remote `template` như mục Cập nhật config).
 - **Tech chưa có sẵn:** điền trực tiếp `.claude/stack.md`. Muốn dùng lại thì tạo `stacks/<tên>/` theo cùng cấu trúc.
 - **Đổi tech:** xoá rule và skill của bộ cũ trong `.claude/`, chép bộ mới, rồi sửa `.gitignore`. Bộ `rust-cloudflare` gồm `rules/worker-rust.md` và `skills/add-d1-migration/`.
 
@@ -51,7 +53,8 @@ Lệnh này chỉ đổi chỉ dẫn cho Claude, không tạo hay chuyển đổ
 
 ## Cấu hình GitHub (một lần)
 
-Repo `ai-template-cowork` cần bật **Settings > General > Template repository** trên GitHub.
+- Repo `ai-template-cowork`: bật **Settings > General > Template repository**.
+- Mỗi repo dự án: tạo ruleset cho `main`, bắt buộc qua pull request và chặn force push. Bật **secret scanning** và **push protection** nếu gói GitHub có hỗ trợ. Đây là lớp chặn cứng duy nhất khi Claude chạy trên cloud.
 
 ## Máy mới
 
@@ -80,7 +83,7 @@ git restore --staged --worktree .claude/stack.md   # giữ tech của dự án
 git diff --cached
 ```
 
-Lệnh `checkout` ghi đè file trùng tên trong `.claude`, nên commit thay đổi riêng trước và xem lại diff. File đã xoá ở template không tự bị xoá ở dự án.
+Lệnh `checkout` ghi đè file trùng tên trong `.claude`, nên commit thay đổi riêng trước và xem lại diff. File đã xoá ở template không tự bị xoá ở dự án. `.gitignore` không nằm trong `.claude`, xem khác biệt bằng `git diff HEAD template/main -- .gitignore`.
 
 ## MCP và secret
 
@@ -100,7 +103,20 @@ Khai báo server trong `.mcp.json`, giá trị thật để ở biến môi trư
 
 Không commit `.env`, `~/.claude.json` hay `.claude/settings.local.json`.
 
+## Guardrail cho secret
+
+| Lớp | Chặn gì | Local | Cloud |
+|---|---|---|---|
+| `deny` trong `settings.json` | Đọc, sửa file `.env`, `.dev.vars`, private key, `~/.ssh`, `~/.aws`; in biến môi trường | Có | Không |
+| `hooks/block-secrets.sh` | Ghi key thật vào file hoặc đưa vào lệnh | Có | Không |
+| `rules/core.md` | Quét diff bằng cùng script trước khi commit | Chỉ dẫn | Chỉ dẫn |
+| `.gitignore` | Commit nhầm file secret | Có | Có |
+| Push protection, ruleset | Push key, push thẳng vào `main` | Có | Có |
+
+Bị chặn nhầm thì sửa mẫu trong `block-secrets.sh`, không tắt hook.
+
 ## Giới hạn
 
-- Hook chỉ chặn tool Read, Edit, Write trên file `.env*`, `.dev.vars*`, `.pem`, `.pfx`, `.p12`. Lệnh shell vẫn có thể đọc các file này, nên đây là lớp chống nhầm, không phải ranh giới bảo mật.
-- Thread cloud của Project không áp dụng permission, hook và `env` trong `settings.json` của repo.
+- `deny` áp cho tool của Claude và các lệnh đọc file quen thuộc như `cat`. Script tự mở file vẫn đọc được, nên đây là lớp chống nhầm, không phải ranh giới bảo mật.
+- Hook chỉ nhận key có tiền tố riêng: AWS, GitHub, GitLab, Anthropic, OpenAI, Google, Slack, Stripe, npm và private key. Mật khẩu, connection string và token không có tiền tố thì không bắt được.
+- Thread cloud của Project không áp dụng permission, hook, `env` trong `settings.json` và server trong `.mcp.json` của repo. Trên cloud, dùng connector thay cho `.mcp.json`.

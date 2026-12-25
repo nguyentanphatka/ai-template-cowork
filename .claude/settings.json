@@ -5,21 +5,32 @@
       "Bash(git push *)"
     ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.dev.vars)",
-      "Read(./.env.local)",
-      "Read(./.env.*.local)",
-      "Read(./.env.production)"
+      "Read(*.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(.envrc)",
+      "Read(.dev.vars*)",
+      "Read(*.pem)",
+      "Read(*.key)",
+      "Read(*.pfx)",
+      "Read(*.p12)",
+      "Read(id_rsa*)",
+      "Read(id_ed25519*)",
+      "Read(credentials.json)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(printenv *)",
+      "Bash(env)"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Read|Edit|Write",
+        "matcher": "Write|Edit|NotebookEdit|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secret-files.sh\""
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secrets.sh\""
           }
         ]
       }

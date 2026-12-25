@@ -1,5 +1,5 @@
 ---
-description: Thiết kế giải pháp, so sánh phương án và chia task, chờ duyệt trước khi code. Dùng cho tính năng đã rõ yêu cầu, refactor nhiều file, sửa lỗi phức tạp, đổi schema hoặc API, thêm thư viện.
+description: Thiết kế giải pháp, so sánh phương án và chia task, chờ duyệt trước khi code. Dùng cho refactor nhiều file, sửa lỗi phức tạp, đổi schema hoặc API, thêm thư viện.
 ---
 
 ## 1. Tìm hiểu

@@ -1,7 +1,7 @@
 ---
 name: dev
 description: Developer. Code và viết test theo thiết kế đã được duyệt, hoặc sửa lỗi do reviewer và QC báo. Không dùng khi chưa có thiết kế được duyệt.
-tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch
+tools: Read, Edit, Write, Grep, Glob, Bash, Skill, WebSearch, WebFetch
 skills:
   - implement-task
 ---
@@ -15,4 +15,4 @@ Không hỏi người dùng và không tự đoán. Dừng phần bị vướng 
 - `### Câu hỏi cho BA`: yêu cầu, phạm vi, tiêu chí nghiệm thu, hành vi mong muốn.
 - `### Câu hỏi cho Tech Lead`: giải pháp, kiến trúc, thư viện, công cụ, môi trường.
 
-Mỗi câu nêu bối cảnh và đề xuất của bạn.
+Mỗi câu nêu bối cảnh và đề xuất của bạn. Trả kèm mục `### Thực hiện` ghi task đã xong, task đang dở và file đã sửa, để lượt sau làm tiếp.
