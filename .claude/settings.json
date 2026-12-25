@@ -20,7 +20,8 @@
       "Read(~/.ssh/**)",
       "Read(~/.aws/**)",
       "Bash(printenv *)",
-      "Bash(env)"
+      "Bash(env)",
+      "Edit(.claude/approvals.log)"
     ]
   },
   "hooks": {
@@ -31,6 +32,25 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-secrets.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/approval-gate.sh\" check"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/approval-gate.sh\" record"
           }
         ]
       }
