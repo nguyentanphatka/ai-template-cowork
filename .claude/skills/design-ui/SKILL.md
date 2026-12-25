@@ -9,8 +9,10 @@ Chỉ thiết kế chức năng ghi loại `thiết kế` trong Tài liệu. Lo�
 | Dự án | Làm gì |
 |---|---|
 | Web mới, hoặc Tài liệu yêu cầu làm mới giao diện | Làm phần A, được chọn hướng rồi mới làm phần B |
-| Đã có `docs/design.md` | Làm phần B theo file đó |
+| Đã có `docs/design.md` | Làm phần B theo file đó. Không đổi phong cách, không dựng hướng mới |
 | Web đang chạy, chưa có `docs/design.md` | Chụp vài màn hình, rút ra `tokens.css` và `docs/design.md` đúng như đang có, rồi làm phần B |
+
+**Chỉ sáng tạo phong cách mới khi Tài liệu ghi người dùng muốn vậy.** Web đang có thì dùng lại đúng màu, chữ, khoảng cách, thành phần của nó.
 
 **Luôn tra `ui-ux-pro-max`** cho từng thành phần chính: form, bảng, biểu đồ, điều hướng, trạng thái lỗi và rỗng. Nó chỉ gợi ý, thứ tự ưu tiên ghi trong skill đó.
 
@@ -24,7 +26,7 @@ Thiếu mục nào thì **chỉ** đưa ra `### Câu hỏi cho BA` rồi dừng,
 - Nội dung thật: tên, chữ, số liệu, ảnh.
 - Thiết bị dùng nhiều nhất.
 
-Đọc `.claude/design-history.md` để biết font, màu, bố cục đã dùng.
+Đọc `.claude/design-history.md` để biết font, màu, bố cục đã dùng. Phiên có skill `frontend-design` thì nạp nó.
 
 Dựng **3 hướng cho cùng một màn hình chính**:
 
@@ -78,7 +80,8 @@ Ai dùng, việc chính, hoàn cảnh dùng, và điều gì quyết định cá
 ### Giao diện
 - **Luồng:** từng bước, điểm vào, điểm kết thúc.
 - **Bảng màn hình:** màn hình, trạng thái, file HTML, ảnh, AC đáp ứng.
-- **Điều bản nháp tự chọn:** chỗ Tài liệu không nói mà bạn phải chọn, lý do, có theo gợi ý nào của `ui-ux-pro-max` không. Ra ngoài phạm vi Tài liệu thì không được chọn, hỏi BA.
+- **Quyết định chính:** 2 tới 4 lựa chọn quan trọng, lý do, phương án đã bỏ.
+- **Điều bản nháp tự chọn:** chỗ Tài liệu không nói mà bạn phải chọn, lý do, có theo gợi ý nào của `ui-ux-pro-max` không. Ghi "không" nếu không có. Ra ngoài phạm vi Tài liệu thì không được chọn, hỏi BA.
 - **Dữ liệu cần:** mỗi màn hình cần trường nào, lọc, sắp xếp, phân trang ra sao. Tech Lead dùng mục này để viết hợp đồng API.
 - **AC không có màn hình:** nêu lý do.
 

@@ -2,7 +2,7 @@
 description: Lượt Giao diện của QC. Chụp, đo và soát UI/UX trên ứng dụng đang chạy, gồm trạng thái, kích thước, tiếp cận, đồng nhất, phản hồi. Bắt buộc khi thay đổi có giao diện.
 ---
 
-Trả lời câu hỏi **"giao diện chạy thật có đạt chuẩn UI/UX không?"**. Đúng bản nháp hay không là việc của `ui-reviewer`. Chỉ kiểm ở local, không sửa code. Ảnh và script tạm đặt trong `docs/tasks/<ten-ngan>/`.
+Trả lời câu hỏi **"giao diện chạy thật có đạt chuẩn UI/UX không?"**. Đúng bản nháp hay không là việc của `ui-reviewer`. Có thể được giao khi FE vừa xong và còn dùng dữ liệu giả. Chỉ kiểm ở local, không sửa code. Ảnh và script tạm đặt trong `docs/tasks/<ten-ngan>/`.
 
 **Chức năng loại `migration`:** so hai bản theo `.claude/skills/migrate-ui/SKILL.md`, khác là lỗi. Lỗi có sẵn ở bản cũ thì ghi vào Ý để sau, không tính là lỗi.
 
@@ -20,6 +20,7 @@ Script chụp ở 375, 768, 1440 và đo: tràn ngang, vùng chạm dưới 44px
 
 - **Trạng thái:** hover, đang tải, bị khoá, thành công. Mạng chậm thì có báo đang chạy không, bấm hai lần thì sao.
 - **Kích thước:** chữ bị cắt, chồng lấn, bảng dài trên điện thoại.
+- **Tiếp cận:** thẻ HTML đúng nghĩa, ví dụ nút là `button`, danh sách là `ul`, bảng có tiêu đề cột.
 - **Bàn phím:** đi hết luồng chính không dùng chuột. Mở hộp thoại thì focus vào trong, đóng thì về chỗ cũ.
 - **Đồng nhất:** cùng một việc thì cùng kiểu nút, form, khoảng cách, cách gọi tên. Tìm trong code giá trị không lấy từ `docs/design/tokens.css`.
 - **Phản hồi:** câu lỗi nói chuyện gì xảy ra và làm gì tiếp, nằm cạnh chỗ sai, không mất dữ liệu đã nhập.

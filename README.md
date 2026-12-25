@@ -57,6 +57,8 @@ Gõ `/feature <mô tả>` để chạy cả luồng:
 | `migration` | Chuyển trang đơn hàng từ React sang Rust | Skill `migrate-ui` của bộ tech. Phải y hệt bản cũ, máy so từng điểm ảnh |
 | `không có` | Sửa API | |
 
+Web đang có thì giữ phong cách cũ. AI chỉ tự nghĩ phong cách mới khi bạn nói rõ.
+
 **Phát sinh khi đang làm:**
 
 | Loại | Xử lý |

@@ -32,6 +32,7 @@
 Template gồm `CLAUDE.md`, mọi thứ trong `.claude/` (trừ `stack.md` và `design-history.md`) và `.github/workflows/feature-pr.yml`.
 
 - Không sửa template trong nhánh tính năng. Đề xuất sửa sau mỗi tính năng đi bằng PR retro (nhánh `retro/...`), không hỏi trên chat. Mỗi lúc chỉ có một PR retro đang mở, có thêm thì cập nhật vào PR đó.
+- **Chỉ bỏ một câu khi nó có ở chỗ khác mà vai đó luôn nạp.** Câu chốt duyệt thì không bỏ. Bỏ câu nào phải ghi trong mô tả PR: câu đó, và đang có ở đâu.
 - Người dùng merge PR đó là đồng ý. Chưa merge thì mọi vai chạy theo bản cũ.
 - Người dùng trực tiếp yêu cầu sửa template trong chat thì làm trên nhánh riêng, vẫn chờ `APPROVED`.
 
@@ -40,7 +41,7 @@ Template gồm `CLAUDE.md`, mọi thứ trong `.claude/` (trừ `stack.md` và `
 - Theo YAGNI, KISS, DRY. Không viết code cho nhu cầu chưa có.
 - Tính năng mới: dùng skill `feature`. Refactor, sửa lỗi phức tạp hoặc đổi schema: dùng skill `design-solution`. Cả hai đều chờ duyệt trước khi code.
 - Xong một tính năng: push nhánh, mở PR tính năng, mở hoặc cập nhật PR retro theo bước Bàn giao của skill `feature`, không cần hỏi lại. **Không tự merge**, không push thẳng vào `main`. Người dùng duyệt sau.
-- Giao diện: theo loại ghi ở từng chức năng trong Tài liệu. `thiết kế` thì theo skill `design-ui`, `migration` thì theo skill `migrate-ui` của bộ tech.
+- Giao diện: theo loại ghi ở từng chức năng trong Tài liệu. `thiết kế` thì theo skill `design-ui`, `docs/design.md` và `docs/design/tokens.css` nếu có, `migration` thì theo skill `migrate-ui` của bộ tech.
 - Việc nhỏ như sửa chữ hoặc lỗi một chỗ mà người dùng đã chỉ rõ: làm thẳng, không gọi agent, không cần retro. Phải đoán ý mới làm được thì không phải việc nhỏ, hỏi lại.
 - Không thêm thư viện hoặc framework khi chưa có `APPROVED`.
 - Trước khi báo xong: chạy test, lint, build và nêu kết quả thật.

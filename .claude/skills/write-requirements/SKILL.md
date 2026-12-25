@@ -89,11 +89,11 @@ Từng dòng còn thiếu, kèm điều đã biết từ người dùng ảnh h�
 
 | Loại | Khi nào | Bản nháp |
 |---|---|---|
-| `migration` | Chuyển công nghệ, viết lại. Phải y hệt bản đang chạy, theo skill `migrate-ui` của bộ tech. Bộ tech chưa có skill này thì Tech Lead nêu cách so hai bản | không cần |
+| `migration` | Chuyển công nghệ, viết lại, tối ưu. Phải y hệt bản đang chạy, theo skill `migrate-ui` của bộ tech. Bộ tech chưa có skill này thì Tech Lead nêu cách so hai bản | không cần |
 | `thiết kế` | Thêm hoặc sửa màn hình, theo skill `design-ui` | cần khi có màn hình mới hoặc đổi luồng |
 | `không có` | Người dùng không nhìn thấy thay đổi | không cần |
 
-Vừa chuyển công nghệ vừa muốn đổi giao diện thì tách thành hai dòng. Không rõ loại nào thì hỏi, không đoán.
+Loại `thiết kế` trên web đang có thì giữ phong cách cũ. **Chỉ sáng tạo phong cách mới khi người dùng nói rõ** là để AI tự nghĩ, hoặc web mới chưa có gì và họ đồng ý. Họ không nhắc tới giao diện thì không bao giờ là sáng tạo. Vừa chuyển công nghệ vừa muốn đổi giao diện thì tách thành hai dòng. Không rõ loại nào thì hỏi, không đoán.
 
 ## 4. Trình tài liệu
 
@@ -101,6 +101,7 @@ Không còn mục chưa rõ, không còn dòng thiếu nguồn thì trả về c
 
 ### Xác nhận cách hiểu của BA
 - Kể lại một lần dùng thật từ đầu tới cuối, đủ để người dùng thấy ngay chỗ nào hiểu sai.
+- Từng câu đã hỏi: hiểu câu trả lời thế nào và dẫn tới quyết định gì.
 - **Tách riêng** điều người dùng đã nói và điều là đề xuất đang chờ họ chốt.
 - Điều đang hiểu là **không** làm.
 
@@ -110,7 +111,7 @@ Không còn mục chưa rõ, không còn dòng thiếu nguồn thì trả về c
 - **Mục tiêu:** ai cần, để làm gì, một câu.
 - **Trong phạm vi / ngoài phạm vi.**
 - **Tiêu chí nghiệm thu:** AC1, AC2... theo dạng "Khi <điều kiện>, <ai> làm <gì>, thì <kết quả quan sát được>". Mỗi AC ghi căn cứ.
-- **Giao diện:** bảng chức năng, loại, AC liên quan.
+- **Giao diện:** bảng chức năng, loại, giữ phong cách cũ hay làm mới, AC liên quan.
 - **Bản nháp giao diện:** `cần` khi có ít nhất một dòng cần, còn lại `không cần`. Hook đọc dòng này nên viết đúng chữ.
 - **Giả định đã được đồng ý:** ghi "không" nếu không có.
 
