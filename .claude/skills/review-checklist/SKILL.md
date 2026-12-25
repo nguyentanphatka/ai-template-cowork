@@ -6,7 +6,7 @@ Xem toàn bộ thay đổi của nhánh so với nhánh chính, gồm cả phầ
 
 Kiểm theo thứ tự:
 
-1. **Đúng thiết kế:** thiếu task, làm ngoài phạm vi.
+1. **Đúng Tài liệu:** thiếu task, làm ngoài phạm vi. Công nghệ, thư viện, bảng dữ liệu hoặc endpoint không có trong Tài liệu, thiết kế chi tiết hay Bổ sung đã duyệt là lỗi Chặn. Phần tạm phải đúng mức tối thiểu, nằm một chỗ và đã ghi vào file task.
 2. **Logic:** giá trị biên, null, lỗi bị nuốt, race condition, gọi lại nhiều lần.
 3. **Bảo mật:** injection, thiếu kiểm tra quyền, lộ secret hoặc dữ liệu cá nhân trong log và response.
 4. **Dữ liệu:** migration làm mất dữ liệu, thiếu transaction, không tương thích bản đang chạy.

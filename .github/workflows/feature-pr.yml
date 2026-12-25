@@ -1,0 +1,41 @@
+# Báo đỏ PR từ nhánh feature/* khi thiếu retro hoặc đụng vào template.
+# Chỉ cảnh báo, trừ khi ruleset của main bắt buộc check này.
+name: PR tính năng
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    if: startsWith(github.head_ref, 'feature/')
+    runs-on: ubuntu-latest
+    env:
+      HEAD_REF: ${{ github.head_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Có file retro
+        run: |
+          file="docs/retro/${HEAD_REF#feature/}.md"
+          git fetch -q --depth=1 origin '+refs/heads/retro/*:refs/remotes/origin/retro/*'
+          for ref in HEAD^1 $(git for-each-ref --format='%(refname)' refs/remotes/origin/retro); do
+            if git cat-file -e "$ref:$file" 2>/dev/null; then echo "Có $file ở $ref"; exit 0; fi
+          done
+          echo "::error::Thiếu $file trên main và trên các nhánh retro/*. Làm theo .claude/skills/feature/retro.md rồi chạy lại check này."
+          exit 1
+
+      - name: Không sửa template
+        if: always()
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD | grep -E '^(CLAUDE\.md|\.claude/|\.github/workflows/feature-pr\.yml)' | grep -vxE '\.claude/(stack|design-history)\.md' || true)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "::error::PR tính năng không được sửa template. Chuyển phần này sang PR retro."
+            exit 1
+          fi

@@ -21,7 +21,7 @@
 - Số dòng đọc: D1 tính hạn mức theo `rows_read` nhưng bản local không trả về số này, nên ở local dựa vào query plan. Số thật xem bằng `npx wrangler d1 insights DB --sort-by=reads`, báo lệnh để người phụ trách tự chạy.
 - Quét thư viện: `npm audit --audit-level=high`, và `cargo audit` nếu máy đã cài.
 - Staging được phép kiểm: không có. Chỉ ghi hệ thống của dự án này.
-- Ngưỡng riêng: không có. Local không đo được giới hạn 10 ms CPU của Workers.
+- Ngưỡng: không có. Chưa có số thì Tech Lead đề xuất, người dùng chốt trong Tài liệu. Local không đo được giới hạn 10 ms CPU của Workers.
 
 ## Cấu trúc
 - `src/lib.rs`: entrypoint và router, không chứa logic nghiệp vụ.

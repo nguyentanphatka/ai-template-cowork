@@ -1,43 +1,57 @@
 ---
-description: Thiết kế giải pháp, so sánh phương án và chia task, chờ duyệt trước khi code. Dùng cho refactor nhiều file, sửa lỗi phức tạp, đổi schema hoặc API, thêm thư viện.
+description: Đưa phương án kỹ thuật để người dùng chốt, rồi thiết kế chi tiết và chia task theo phương án đã duyệt. Dùng cho refactor nhiều file, sửa lỗi phức tạp, đổi schema hoặc API, thêm thư viện, và khi BA cần phương án.
 ---
 
-## 1. Tìm hiểu
+Không tự chọn thay người dùng. Người dùng chưa duyệt thì chỉ có phương án, chưa có thiết kế. Người điều phối nói rõ đang ở chế độ nào.
+
+Gọi thẳng skill này, không qua `feature`: làm chế độ 1, trình người dùng, chờ `APPROVED`, rồi làm chế độ 3. Chưa được duyệt thì chưa sửa file.
+
+## Tìm hiểu trước, ở mọi chế độ
 
 - Đọc `.claude/stack.md`, code liên quan, mục Giao diện và `docs/design.md` nếu có UI. Không đoán cấu trúc dự án.
-- Stack chưa chọn: đề xuất một stack, ưu tiên bộ có sẵn trong `stacks/`, và hỏi người dùng.
-- Dùng API bên ngoài: tra tài liệu hiện hành, không dựa vào trí nhớ.
+- Dùng API hoặc dịch vụ bên ngoài: tra tài liệu và giá hiện hành, không dựa vào trí nhớ.
 - Sửa lỗi: xác định nguyên nhân gốc trước khi đề xuất cách sửa.
 
-## 2. Hỏi lại
+## Chế độ 1: Phương án
 
-Không đoán và không tự chọn thay người dùng. Còn điểm nào làm thay đổi giải pháp, chi phí, dữ liệu hoặc rủi ro, kể cả yêu cầu mâu thuẫn hay không khả thi, thì **chỉ** đưa ra mục sau rồi dừng:
+Trả lời từng mục BA hỏi. Đầu ra là để người dùng chốt, nên ngắn và ở mức tổng quan.
 
-### Câu hỏi của Tech Lead
-Đánh số. Mỗi câu nêu vì sao cần biết, các lựa chọn và đề xuất.
+### Phương án của Tech Lead
+- **Từng mục:** hai tới ba cách hợp lý, mỗi cách một dòng gồm được gì, mất gì, chi phí, khi nào nên chọn. Đề xuất một cách và lý do. Chỉ có một cách hợp lý thì nói vì sao.
+- **Ưu tiên cái đang có:** dự án đã dùng gì thì đề xuất cái đó trước. Stack chưa chọn thì xem các bộ trong `stacks/`.
+- **Sơ đồ thành phần** bằng chữ, trong khối code.
+- **Kiểm thêm:** `security` khi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện mới. `performance` khi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều. Đề xuất ngưỡng kèm lý do. Con số chỉ có hiệu lực khi người dùng duyệt.
+- **Còn thiếu:** điều cần người dùng cho biết mới đề xuất được. Ghi "không" nếu không có.
 
-Chỉ hỏi điều không tự tìm được. Câu trả lời còn mơ hồ hoặc mâu thuẫn thì hỏi tiếp.
+Phương án cho mục Phần tạm (Phase sau) hoặc Bổ sung cũng theo mẫu này, thêm một dòng "để nguyên thì mất gì".
 
-## 3. Xác nhận và trình kết quả
+## Chế độ 2: Đọc thử
 
-Khi đã rõ, đưa ra cả hai mục rồi dừng chờ duyệt. Chưa được duyệt thì chưa sửa file.
+Bạn chỉ được đưa bản Tài liệu và code, không biết gì về cuộc hỏi đáp. Đóng vai người sắp phải code và người sắp phải test. Thử hình dung từng AC từ đầu tới cuối.
 
-### Xác nhận cách hiểu của Tech Lead
-Diễn đạt lại bài toán cần giải. Với từng câu đã hỏi: hiểu câu trả lời thế nào và dẫn tới quyết định gì.
+### Đọc thử
+- **Chỗ phải đoán:** câu hỏi mà Tài liệu và code không trả lời được, AC nào bị ảnh hưởng, đoán sai thì hỏng gì.
+- **Chỗ mâu thuẫn** giữa các phần, hoặc giữa Tài liệu và code.
 
-### Thiết kế
-- **Giải pháp:** cách đơn giản nhất đáp ứng yêu cầu. Có từ hai cách hợp lý thì nêu ưu nhược điểm và chọn một.
+Không tự trả lời các câu đó. Không góp ý cách viết. Không có gì thì ghi "không".
+
+## Chế độ 3: Thiết kế chi tiết
+
+Tài liệu chưa ghi `Đã duyệt` kèm `APPROVED` thì dừng và báo lại. Viết cho Dev, trong khung kiến trúc đã duyệt.
+
+### Thiết kế chi tiết
+- **Giải pháp:** cách đơn giản nhất đáp ứng Tài liệu.
 - **File sẽ sửa:** đường dẫn và thay đổi chính.
-- **Hợp đồng API** (khi có cả FE và BE): endpoint, request, response mẫu, mã lỗi. Lấy từ mục "Dữ liệu cần" của Giao diện. FE làm dữ liệu giả đúng theo response mẫu này.
-- **Thay đổi schema, API, thư viện, dịch vụ:** liệt kê riêng, ghi "không" nếu không có.
-- **Rủi ro:** bảo mật, hiệu năng, tương thích ngược, mất dữ liệu, và cách quay lui.
-- **Kiểm thêm:** `security`, `performance`, cả hai hoặc không, kèm lý do.
-  - `security` khi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện mới.
-  - `performance` khi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều. Chưa có cách seed dữ liệu lớn thì thêm task tạo seed.
-- **Task:** đánh số theo thứ tự làm. Mỗi task ghi AC nó đáp ứng (nếu có) và cách kiểm chứng. Có giao diện thì gắn nhãn `FE` hoặc `BE`, task FE đứng trước, và có một task ghép bỏ dữ liệu giả.
+- **Hợp đồng API** khi có cả FE và BE: endpoint, request, response mẫu, mã lỗi. FE làm dữ liệu giả đúng theo mẫu này.
+- **Schema** nếu có.
+- **Rủi ro** và cách quay lui.
+- **Task:** đánh số theo thứ tự làm. Mỗi task ghi AC nó đáp ứng và cách kiểm chứng. Có giao diện thì gắn nhãn `FE` hoặc `BE`, task FE đứng trước, và có một task ghép bỏ dữ liệu giả. Có đo tốc độ mà chưa có cách seed thì thêm task tạo seed.
 
-## Tự kiểm trước khi trình
+Phát hiện khung đã duyệt không làm được, hoặc cần thêm thư viện, dịch vụ, đổi database hay API: không tự đổi. Trả về `### Phương án của Tech Lead` cho chỗ đó để BA trình người dùng.
 
-- Mọi AC đều có task đáp ứng. Task không phục vụ AC hay mục tiêu nào thì bỏ.
+## Tự kiểm
+
+- Mọi AC đều có task đáp ứng. Task không phục vụ AC nào thì bỏ.
 - Mỗi task làm và kiểm chứng được độc lập, không để hệ thống hỏng giữa chừng.
 - Không thêm lớp trừu tượng, cấu hình hay thư viện cho nhu cầu chưa có.
+- Không có lựa chọn công nghệ nào nằm ngoài Tài liệu.
