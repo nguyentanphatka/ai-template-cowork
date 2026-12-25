@@ -14,7 +14,8 @@ stacks/                    # các bộ tech để chọn
   skills/feature/          # điều phối cả đội làm một tính năng
   skills/design-ui/        # chọn hướng giao diện, ghi docs/design.md
   skills/<skill của vai>/  # quy trình làm việc của từng vai
-  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc, ui-reviewer
+  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc, ui-reviewer,
+                           # perf-tester, security-tester
   design-history.md        # hướng giao diện đã dùng ở các dự án, để không lặp lại
   hooks/                   # chặn ghi key thật vào code hoặc lệnh
 ```
@@ -30,14 +31,16 @@ stacks/                    # các bộ tech để chọn
 | `code-reviewer` | `review-checklist` | Soát lỗi, bảo mật, độ đơn giản | Không |
 | `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu, chụp màn hình | Không |
 | `ui-reviewer` | `ui-review` | Soát giao diện qua ảnh chụp theo `docs/design.md` | Không |
+| `perf-tester` | `perf-test` | Đo query, tốc độ trang, tải đồng thời, so với `main` | Không |
+| `security-tester` | `security-test` | Kiểm phân quyền, input, phiên, thư viện, key lộ | Không |
 
-Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, tự mở PR vào `main`, **bạn duyệt và merge**. Còn mục chưa đạt thì không mở PR mà báo lại. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
+Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, Performance và Security nếu thiết kế yêu cầu, tự mở PR vào `main`, **bạn duyệt và merge**. Còn mục chưa đạt thì không mở PR mà báo lại. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Các vai còn lại không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
 
 **Agent** giữ vai, quyền và ai hỏi ai. **Skill** giữ quy trình và mẫu kết quả, nên sửa cách làm việc thì sửa skill. Có thể gọi thẳng skill trong phiên chính, ví dụ `/write-requirements thêm đăng nhập`.
 
 Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
-`code-reviewer` và `qc` có quyền chạy Bash để xem diff và chạy test, nên việc không sửa file của hai vai này dựa vào chỉ dẫn, không bị chặn cứng.
+`code-reviewer`, `qc`, `perf-tester` và `security-tester` có quyền chạy Bash, nên việc không sửa file của các vai này dựa vào chỉ dẫn, không bị chặn cứng.
 
 ## Giao diện web
 
@@ -56,6 +59,15 @@ npx playwright install chromium
 Chống lặp giao diện dựa vào ba chỗ: tham chiếu thật bạn đưa vào, danh sách cấm trong skill `design-ui`, và `.claude/design-history.md`. Sau mỗi dự án, chép dòng mới trong `design-history.md` về repo template. Không chép thì lần cập nhật template sau sẽ ghi đè mất dòng đó.
 
 Skill ngoài như `frontend-design` là tuỳ chọn. Có cài thì `design-ui` tự dùng. Không cài nhiều skill thiết kế cùng lúc vì chỉ dẫn của chúng mâu thuẫn nhau.
+
+## Kiểm tốc độ và bảo mật
+
+Tech Lead ghi trong thiết kế là cần kiểm `security`, `performance`, cả hai hay không, bạn duyệt cùng lúc. Gọi riêng: `@agent-perf-tester đo trang đơn hàng`.
+
+- Cài [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) trên máy để đo tải đồng thời. Đo tốc độ trang dùng Playwright đã cài ở trên.
+- Điền mục "Kiểm thử tốc độ và bảo mật" trong `.claude/stack.md`: cách seed, xem query plan, quét thư viện, ngưỡng riêng.
+- Hai script đo từ chối mọi địa chỉ ngoài localhost. Muốn đo staging của mình thì đặt `ALLOW_HOST`.
+- Số đo ở local dùng để so nhánh với `main`, không phải dự báo cho production.
 
 ## Chọn hoặc đổi tech
 

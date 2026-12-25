@@ -30,6 +30,9 @@ Diễn đạt lại bài toán cần giải. Với từng câu đã hỏi: hiể
 - **File sẽ sửa:** đường dẫn và thay đổi chính.
 - **Thay đổi schema, API, thư viện, dịch vụ:** liệt kê riêng, ghi "không" nếu không có.
 - **Rủi ro:** bảo mật, hiệu năng, tương thích ngược, mất dữ liệu, và cách quay lui.
+- **Kiểm thêm:** `security`, `performance`, cả hai hoặc không, kèm lý do.
+  - `security` khi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện mới.
+  - `performance` khi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều. Chưa có cách seed dữ liệu lớn thì thêm task tạo seed.
 - **Task:** đánh số theo thứ tự làm. Mỗi task ghi AC nó đáp ứng (nếu có) và cách kiểm chứng.
 
 ## Tự kiểm trước khi trình

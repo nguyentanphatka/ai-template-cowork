@@ -10,5 +10,12 @@ Chưa chọn. Chép một bộ có sẵn từ `stacks/` hoặc tự điền các
 - Test: TODO
 - Lint và build: TODO
 
+## Kiểm thử tốc độ và bảo mật
+- Seed dữ liệu lớn: TODO
+- Xem query plan: TODO
+- Quét thư viện: TODO, ví dụ `npm audit --audit-level=high` hoặc `dotnet list package --vulnerable --include-transitive`
+- Staging được phép kiểm: không có. Chỉ ghi hệ thống của dự án này.
+- Ngưỡng riêng: không có. Mặc định nằm trong skill `perf-test`.
+
 ## Cấu trúc
 - TODO: thư mục chính và trách nhiệm của nó
