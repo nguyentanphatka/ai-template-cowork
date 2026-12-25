@@ -2,6 +2,7 @@
 
 - Theo YAGNI, KISS, DRY. Không viết code cho nhu cầu chưa có.
 - Tính năng mới: dùng skill `feature`. Refactor, sửa lỗi phức tạp hoặc đổi schema: dùng skill `design-solution`. Cả hai đều chờ duyệt trước khi code.
+- Xong một tính năng: push nhánh và mở PR vào `main` theo bước Bàn giao của skill `feature`, không cần hỏi lại. Không tự merge, không push thẳng vào `main`. Người dùng duyệt sau.
 - Giao diện: theo `docs/design.md`. Chưa có thì dùng skill `design-ui` trước khi code UI.
 - Việc nhỏ như sửa chữ hoặc lỗi một chỗ: làm thẳng, không gọi agent.
 - Không thêm thư viện hoặc framework khi chưa được duyệt.

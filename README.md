@@ -31,7 +31,7 @@ stacks/                    # các bộ tech để chọn
 | `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu, chụp màn hình | Không |
 | `ui-reviewer` | `ui-review` | Soát giao diện qua ảnh chụp theo `docs/design.md` | Không |
 
-Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, **bạn merge**. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
+Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, tự mở PR vào `main`, **bạn duyệt và merge**. Còn mục chưa đạt thì không mở PR mà báo lại. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
 
 **Agent** giữ vai, quyền và ai hỏi ai. **Skill** giữ quy trình và mẫu kết quả, nên sửa cách làm việc thì sửa skill. Có thể gọi thẳng skill trong phiên chính, ví dụ `/write-requirements thêm đăng nhập`.
 
@@ -79,7 +79,7 @@ Lệnh này chỉ đổi chỉ dẫn cho Claude, không tạo hay chuyển đổ
 
 ## Máy mới
 
-Cần Claude Code và Git. Trên Windows cần thêm Git Bash vì hook chạy bằng `bash`.
+Cần Claude Code, Git và GitHub CLI (`gh auth login`) để mở PR. Trên Windows cần thêm Git Bash vì hook chạy bằng `bash`.
 
 1. Clone repo dự án.
 2. Chạy `claude` tại root repo, đăng nhập và trust folder.

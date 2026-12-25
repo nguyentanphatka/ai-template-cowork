@@ -14,7 +14,7 @@ description: Code và viết test theo thiết kế đã được duyệt, rồi
 
 - Mở rộng phạm vi, thêm thư viện hoặc đổi API ngoài thiết kế.
 - Sửa, bỏ qua hoặc nới lỏng test chỉ để cho qua.
-- Commit, push, deploy khi chưa được yêu cầu.
+- Commit, push, mở PR hay deploy. Đó là việc của người điều phối.
 
 ## Kết quả
 

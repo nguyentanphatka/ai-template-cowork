@@ -24,7 +24,7 @@ Chỉ `ba` và `tech-lead` hỏi và xác nhận với người dùng, ngoài b�
 
 ## Các bước
 
-1. **Chuẩn bị:** tạo nhánh `feature/<ten-ngan>` và file task có yêu cầu gốc nguyên văn.
+1. **Chuẩn bị:** tạo nhánh `feature/<ten-ngan>` từ `main` mới nhất và file task có yêu cầu gốc nguyên văn. Tính năng phụ thuộc một PR chưa merge thì hỏi người dùng trước.
 2. **`ba`:** chạy vòng làm rõ. **Người dùng duyệt Yêu cầu** rồi mới đi tiếp.
 3. **Giao diện:** tính năng có UI mà chưa có `docs/design.md` thì tự chạy skill `design-ui`. **Người dùng chọn hướng** rồi mới đi tiếp. Đã có file thì bỏ qua bước này.
 4. **`tech-lead`:** chạy vòng làm rõ. **Người dùng duyệt Thiết kế** rồi mới gọi `dev`. Thiết kế làm thay đổi yêu cầu thì quay lại bước 2.
@@ -33,6 +33,18 @@ Chỉ `ba` và `tech-lead` hỏi và xác nhận với người dùng, ngoài b�
 7. **`code-reviewer` và `qc`:** chạy song song, ghi mục Review và mục QC.
 8. **`ui-reviewer`** (chỉ khi có UI): gọi sau khi `qc` chụp xong, chỉ đưa đường dẫn ảnh và `docs/design.md`, ghi mục UI Review. Lỗi gắn `[cần QC tái hiện]` và ảnh còn thiếu thì tiếp tục chính `qc` để tái hiện hoặc chụp thêm. Lỗi không tái hiện được thì bỏ.
 9. **Sửa lỗi:** giao lại cho `dev` các lỗi đã xác nhận trong file, rồi chạy lại bước 7 và 8. Tối đa 2 vòng, vẫn còn lỗi thì giao `tech-lead` tìm nguyên nhân và trình người dùng hướng xử lý.
-10. **Bàn giao:** commit trên nhánh, báo kết quả từng AC, lỗi còn lại và phần chưa kiểm được. Push, mở PR, merge và deploy chỉ khi người dùng yêu cầu.
+10. **Bàn giao:** commit trên nhánh. Review, QC và UI Review (nếu có) đều ĐẠT thì push nhánh, mở PR vào `main` theo mẫu dưới, không cần hỏi lại, rồi đưa link PR. Còn mục chưa đạt thì không mở PR, báo người dùng lỗi còn lại và phần chưa kiểm được. Merge và deploy chỉ khi người dùng yêu cầu.
 
 Chỉ chạy một `dev` tại một thời điểm để tránh sửa trùng file.
+
+## Mở PR
+
+Dùng `gh pr create --base main` hoặc công cụ GitHub có trong phiên. Không có công cụ nào thì push rồi đưa link tạo PR. Người dùng duyệt sau và có thể không nhớ hội thoại, nên PR phải tự đủ thông tin:
+
+- **Tiêu đề:** tính năng làm được gì, một câu.
+- **Thay đổi:** ý chính, kèm đường dẫn file task.
+- **Kết quả:** từng AC và bằng chứng, kết luận của Review, QC, UI Review.
+- **Cần chú ý:** thay đổi schema, API, thư viện, biến môi trường mới, rủi ro và cách quay lui. Ghi "không" nếu không có.
+- **Cách chạy thử:** lệnh và URL.
+
+Người dùng góp ý trên PR thì sửa trên cùng nhánh, chạy lại bước 7 và 8 rồi push. Không mở PR mới.
