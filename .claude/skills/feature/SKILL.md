@@ -39,7 +39,19 @@ Chỉ chạy một `dev` tại một thời điểm để tránh sửa trùng fi
 
 ## Mở PR
 
-Dùng `gh pr create --base main` hoặc công cụ GitHub có trong phiên. Không có công cụ nào thì push rồi đưa link tạo PR. Người dùng duyệt sau và có thể không nhớ hội thoại, nên PR phải tự đủ thông tin:
+Ghi nội dung PR vào `docs/tasks/<ten-ngan>/pr.md` rồi chạy:
+
+```bash
+gh pr create --base main --title "<tiêu đề>" --body-file docs/tasks/<ten-ngan>/pr.md
+```
+
+Phiên cloud chặn GraphQL nên lệnh trên báo 403, khi đó dùng REST:
+
+```bash
+gh api repos/<owner>/<repo>/pulls -f title="<tiêu đề>" -f head=<nhánh> -f base=main -F body=@docs/tasks/<ten-ngan>/pr.md
+```
+
+Không có `gh` thì push rồi đưa link tạo PR. Người dùng duyệt sau và có thể không nhớ hội thoại, nên PR phải tự đủ thông tin:
 
 - **Tiêu đề:** tính năng làm được gì, một câu.
 - **Thay đổi:** ý chính, kèm đường dẫn file task.

@@ -75,7 +75,7 @@ Lệnh này chỉ đổi chỉ dẫn cho Claude, không tạo hay chuyển đổ
 ## Cấu hình GitHub (một lần)
 
 - Repo `ai-template-cowork`: bật **Settings > General > Template repository**.
-- Mỗi repo dự án: tạo ruleset cho `main`, bắt buộc qua pull request và chặn force push. Bật **secret scanning** và **push protection** nếu gói GitHub có hỗ trợ. Đây là lớp chặn cứng duy nhất khi Claude chạy trên cloud.
+- Mỗi repo dự án: tạo ruleset cho `main`, bắt buộc qua pull request và chặn force push. Bật **secret scanning** và **push protection** nếu gói GitHub có hỗ trợ. Đây là lớp chặn cứng duy nhất khi Claude chạy trên cloud. Repo private thường cần gói GitHub trả phí mới có các tính năng này.
 
 ## Máy mới
 
