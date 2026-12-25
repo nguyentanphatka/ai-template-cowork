@@ -15,6 +15,14 @@
 - Test: `cargo test`
 - Build kiểm tra: `npx wrangler deploy --dry-run`
 
+## Kiểm thử tốc độ và bảo mật
+- Seed dữ liệu lớn: `npx wrangler d1 execute DB --local --file=<file seed>.sql`
+- Xem query plan: `npx wrangler d1 execute DB --local --json --command="EXPLAIN QUERY PLAN <query>"`. Phải thấy `SEARCH ... USING INDEX`, không phải `SCAN`.
+- Số dòng đọc: D1 tính hạn mức theo `rows_read` nhưng bản local không trả về số này, nên ở local dựa vào query plan. Số thật xem bằng `npx wrangler d1 insights DB --sort-by=reads`, báo lệnh để người phụ trách tự chạy.
+- Quét thư viện: `npm audit --audit-level=high`, và `cargo audit` nếu máy đã cài.
+- Staging được phép kiểm: không có. Chỉ ghi hệ thống của dự án này.
+- Ngưỡng riêng: không có. Local không đo được giới hạn 10 ms CPU của Workers.
+
 ## Cấu trúc
 - `src/lib.rs`: entrypoint và router, không chứa logic nghiệp vụ.
 - `src/routes/`: handler, chỉ parse input và trả response.
