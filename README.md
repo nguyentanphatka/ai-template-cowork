@@ -33,8 +33,8 @@ docs/
 | `tech-lead` | `design-solution` | Đưa phương án kỹ thuật cho BA, đọc thử tài liệu, chia task | Không |
 | `dev` | `implement-task` | Code, test | Có |
 | `code-reviewer` | `review-checklist` | Soát lỗi, bảo mật, độ đơn giản | Không |
-| `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu, chụp màn hình | Không |
-| `ui-reviewer` | `ui-review` | Soát theo bản nháp hoặc bản cũ, nghiệm thu theo yêu cầu ban đầu, đều qua ảnh chụp | Không |
+| `qc` | `test-acceptance`, `ui-ux-review` | Hai lượt riêng: kiểm chức năng, và soát UI/UX trên ứng dụng đang chạy | Không |
+| `ui-reviewer` | `ui-review` | Soát theo bản nháp, nghiệm thu theo yêu cầu ban đầu, đều qua ảnh chụp | Không |
 | `perf-tester` | `perf-test` | Đo query, tốc độ trang, tải đồng thời, so với `main` | Không |
 | `security-tester` | `security-test` | Kiểm phân quyền, input, phiên, thư viện, key lộ | Không |
 
@@ -49,7 +49,15 @@ Gõ `/feature <mô tả>` để chạy cả luồng:
 
 **Chỉ `APPROVED` là duyệt.** Gõ thành một tin nhắn riêng, không kèm chữ khác, hoa thường đều được. `ok`, `duyệt`, `đồng ý` không tính. Tài liệu bị sửa sau khi duyệt thì BA trình lại và chờ bạn duyệt lại.
 
-**Giao diện mặc định là y hệt cái đang có.** Chuyển công nghệ, ví dụ React sang Rust, thì ảnh bản cũ là chuẩn, khác là lỗi. AI chỉ tự nghĩ giao diện khi bạn nói rõ.
+**Giao diện tính theo từng chức năng.** Tài liệu ghi mỗi chức năng một loại:
+
+| Loại | Ví dụ | Cách làm |
+|---|---|---|
+| `thiết kế` | Thêm màn hình thống kê | Skill `design-ui`, luôn tra UI UX Pro Max. Có màn hình mới thì bạn duyệt bản nháp |
+| `migration` | Chuyển trang đơn hàng từ React sang Rust | Skill `migrate-ui` của bộ tech. Phải y hệt bản cũ, máy so từng điểm ảnh |
+| `không có` | Sửa API | |
+
+Web đang có thì giữ phong cách cũ. AI chỉ tự nghĩ phong cách mới khi bạn nói rõ.
 
 **Phát sinh khi đang làm:**
 
@@ -91,9 +99,9 @@ Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
 ## Giao diện web
 
-- **Hướng thiết kế, một lần mỗi dự án, chỉ khi bạn cho sáng tạo:** UI Designer hỏi tham chiếu và nội dung thật, dựng 3 hướng, bạn chọn qua ảnh. Kết quả nằm trong `docs/design.md` và `docs/design/tokens.css`.
+- **Hướng thiết kế, một lần mỗi dự án, khi web mới hoặc bạn muốn làm mới giao diện:** UI Designer hỏi tham chiếu và nội dung thật, dựng 3 hướng, bạn chọn qua ảnh. Kết quả nằm trong `docs/design.md` và `docs/design/tokens.css`.
 - **Màn hình mới:** bản nháp HTML nằm trong `docs/design/<tính năng>/`, được commit để Dev làm theo và để nghiệm thu.
-- **Soát hai lần:** lần đầu khi giao diện vừa xong và chưa có backend, lần cuối khi đã ghép dữ liệu thật.
+- **Soát hai lần:** lần đầu khi giao diện vừa xong và chưa có backend, lần cuối khi đã ghép dữ liệu thật. QC đo tràn ngang, vùng chạm, tương phản, nhãn, bàn phím bằng script rồi mới soát bằng mắt.
 
 `ui-reviewer` chạy model `sonnet` để khác với model của phiên chính, bớt trùng điểm mù. Đổi ở dòng `model` trong `agents/ui-reviewer.md`. AI soát theo tiêu chí, không thay được người dùng thật: trước khi merge nên tự làm thử việc chính trên điện thoại.
 
@@ -108,7 +116,7 @@ npx playwright install chromium
 
 Chống lặp giao diện dựa vào ba chỗ: tham chiếu thật bạn đưa vào, danh sách cấm trong skill `design-ui`, và `.claude/design-history.md`. Sau mỗi dự án, chép dòng mới trong `design-history.md` về repo template. Không chép thì lần cập nhật template sau sẽ ghi đè mất dòng đó.
 
-Skill ngoài như `frontend-design` là tuỳ chọn. Có cài thì `design-ui` tự dùng. Không cài nhiều skill thiết kế cùng lúc vì chỉ dẫn của chúng mâu thuẫn nhau.
+`skills/ui-ux-pro-max/` là bản rút gọn của [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) 2.15.0, giấy phép MIT, cần Python 3. Nó là kho tra cứu luật UX, biểu đồ, icon, font tiếng Việt, **không quyết định style**: `docs/design.md` và danh sách cấm được ưu tiên hơn. Cập nhật bằng cách tải bản mới của gói npm `ui-ux-pro-max-cli`, đọc lại rồi chép `scripts/` và `data/`. Không cài thêm skill thiết kế khác cùng lúc vì chỉ dẫn mâu thuẫn nhau.
 
 ## Kiểm tốc độ và bảo mật
 
@@ -130,7 +138,7 @@ cat stacks/rust-cloudflare/gitignore >> .gitignore
 
 - **Chọn xong thì xoá `stacks/`.** Skill nằm trong đó có thể tự nạp khi Claude đọc file, gây trùng. Cần lại thì chạy `git checkout template/main -- stacks` (thêm remote `template` như mục Cập nhật config).
 - **Tech chưa có sẵn:** điền trực tiếp `.claude/stack.md`. Muốn dùng lại thì tạo `stacks/<tên>/` theo cùng cấu trúc.
-- **Đổi tech:** xoá rule và skill của bộ cũ trong `.claude/`, chép bộ mới, rồi sửa `.gitignore`. Bộ `rust-cloudflare` gồm `rules/worker-rust.md` và `skills/add-d1-migration/`.
+- **Đổi tech:** xoá rule và skill của bộ cũ trong `.claude/`, chép bộ mới, rồi sửa `.gitignore`. Bộ `rust-cloudflare` gồm `rules/worker-rust.md`, `skills/add-d1-migration/` và `skills/migrate-ui/`.
 
 Lệnh này chỉ đổi chỉ dẫn cho Claude, không tạo hay chuyển đổi code.
 
@@ -141,7 +149,7 @@ Lệnh này chỉ đổi chỉ dẫn cho Claude, không tạo hay chuyển đổ
 
 ## Máy mới
 
-Cần Claude Code từ 2.1.295, Git và GitHub CLI (`gh auth login`) để mở PR. Trên Windows cần thêm Git Bash vì hook chạy bằng `bash`.
+Cần Claude Code từ 2.1.295, Git, Python 3 và GitHub CLI (`gh auth login`) để mở PR. Trên Windows cần thêm Git Bash vì hook chạy bằng `bash`.
 
 1. Clone repo dự án.
 2. Chạy `claude` tại root repo, đăng nhập và trust folder.

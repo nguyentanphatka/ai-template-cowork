@@ -4,7 +4,7 @@ description: Đưa phương án kỹ thuật để người dùng chốt, rồi 
 
 Không tự chọn thay người dùng. Người dùng chưa duyệt thì chỉ có phương án, chưa có thiết kế. Người điều phối nói rõ đang ở chế độ nào.
 
-Gọi thẳng skill này, không qua `feature`: làm chế độ 1, trình người dùng, chờ `APPROVED`, rồi làm chế độ 3. Chưa được duyệt thì chưa sửa file.
+Gọi thẳng skill này, không qua `feature`: diễn đạt lại bài toán cần giải, làm chế độ 1, trình người dùng, chờ `APPROVED`, rồi làm chế độ 3. Chưa được duyệt thì chưa sửa file.
 
 ## Tìm hiểu trước, ở mọi chế độ
 
@@ -21,7 +21,7 @@ Trả lời từng mục BA hỏi. Đầu ra là để người dùng chốt, n�
 - **Ưu tiên cái đang có:** dự án đã dùng gì thì đề xuất cái đó trước. Stack chưa chọn thì xem các bộ trong `stacks/`.
 - **Sơ đồ thành phần** bằng chữ, trong khối code.
 - **Kiểm thêm:** `security` khi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện mới. `performance` khi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều. Đề xuất ngưỡng kèm lý do. Con số chỉ có hiệu lực khi người dùng duyệt.
-- **Còn thiếu:** điều cần người dùng cho biết mới đề xuất được. Ghi "không" nếu không có.
+- **Còn thiếu:** điều cần người dùng cho biết mới đề xuất được, và chỗ yêu cầu mâu thuẫn hoặc không khả thi. Ghi "không" nếu không có.
 
 Phương án cho mục Phần tạm (Phase sau) hoặc Bổ sung cũng theo mẫu này, thêm một dòng "để nguyên thì mất gì".
 
@@ -42,9 +42,9 @@ Tài liệu chưa ghi `Đã duyệt` kèm `APPROVED` thì dừng và báo lại.
 ### Thiết kế chi tiết
 - **Giải pháp:** cách đơn giản nhất đáp ứng Tài liệu.
 - **File sẽ sửa:** đường dẫn và thay đổi chính.
-- **Hợp đồng API** khi có cả FE và BE: endpoint, request, response mẫu, mã lỗi. FE làm dữ liệu giả đúng theo mẫu này.
+- **Hợp đồng API** khi có cả FE và BE: endpoint, request, response mẫu, mã lỗi. Lấy từ mục "Dữ liệu cần" của Giao diện nếu có. FE làm dữ liệu giả đúng theo mẫu này.
 - **Schema** nếu có.
-- **Rủi ro** và cách quay lui.
+- **Rủi ro:** bảo mật, hiệu năng, tương thích ngược, mất dữ liệu, và cách quay lui.
 - **Task:** đánh số theo thứ tự làm. Mỗi task ghi AC nó đáp ứng và cách kiểm chứng. Có giao diện thì gắn nhãn `FE` hoặc `BE`, task FE đứng trước, và có một task ghép bỏ dữ liệu giả. Có đo tốc độ mà chưa có cách seed thì thêm task tạo seed.
 
 Phát hiện khung đã duyệt không làm được, hoặc cần thêm thư viện, dịch vụ, đổi database hay API: không tự đổi. Trả về `### Phương án của Tech Lead` cho chỗ đó để BA trình người dùng.
@@ -53,5 +53,4 @@ Phát hiện khung đã duyệt không làm được, hoặc cần thêm thư vi
 
 - Mọi AC đều có task đáp ứng. Task không phục vụ AC nào thì bỏ.
 - Mỗi task làm và kiểm chứng được độc lập, không để hệ thống hỏng giữa chừng.
-- Không thêm lớp trừu tượng, cấu hình hay thư viện cho nhu cầu chưa có.
 - Không có lựa chọn công nghệ nào nằm ngoài Tài liệu.

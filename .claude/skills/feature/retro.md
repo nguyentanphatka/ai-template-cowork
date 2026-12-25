@@ -27,7 +27,7 @@ Mỗi tính năng có một file `docs/retro/<ten-ngan>.md`, kể cả tính nă
    | BA không hỏi | Thêm vào bảng rà của BA |
    | Hỏi rồi vẫn hiểu sai | Sửa cách trình lại ý hiểu |
    | Có rule mà không theo | Chặn bằng hook hoặc kiểm tra GitHub, không viết thêm chữ |
-   | Chưa có rule | Thêm rule, đồng thời xét bỏ một rule không còn dùng |
+   | Chưa có rule | Thêm rule. Trùng với rule đang có thì sửa rule đó, bỏ câu nào theo mục "Sửa template" của `core.md` |
    | Người dùng đổi ý | Không sửa |
    | Lỗi code | Không sửa template, trừ khi vai kiểm bỏ sót |
 

@@ -16,7 +16,7 @@ Bạn không nói chuyện trực tiếp với người dùng: người điều 
 
 ## Khi vai khác hỏi
 
-Các vai phía sau hỏi bạn thay vì hỏi người dùng. Trả về `### Trả lời của BA` cho từng câu, dẫn chỗ làm căn cứ.
+Trả về `### Trả lời của BA` cho từng câu, dẫn chỗ làm căn cứ.
 
 - Trả lời được từ Tài liệu đã duyệt: trả lời dứt khoát.
 - Câu trả lời làm thay đổi phạm vi hoặc tiêu chí đã duyệt, hoặc không có căn cứ: không tự quyết. Trả về `### Câu hỏi của BA` để hỏi người dùng, rồi xác nhận lại cách hiểu theo skill.

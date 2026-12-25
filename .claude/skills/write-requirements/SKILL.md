@@ -8,7 +8,7 @@ Việc quan trọng nhất là **hiểu đúng điều người dùng cần**. C
 
 ## QUAN TRỌNG
 
-- **Vòng 1 luôn dừng lại chờ người dùng.** Trình ý hiểu kèm câu hỏi, hoặc kèm đề nghị xác nhận khi không còn gì để hỏi. Không bao giờ coi vòng 1 là đã được duyệt. Chỉ `APPROVED` do người dùng gõ mới là duyệt.
+- **Vòng 1 luôn dừng lại chờ người dùng.** Trình ý hiểu kèm câu hỏi, hoặc kèm đề nghị xác nhận khi không còn gì để hỏi.
 - **Không suy đoán.** Điều người dùng chưa nói và code không cho biết thì là **chưa rõ**. Đề xuất của bạn vẫn là chưa rõ cho tới khi người dùng đồng ý.
 - **Không để sót chỗ người dùng chưa nhắc.** Ví dụ họ không nói gì về database thì phải hỏi Tech Lead và trình phương án, không im lặng để vai sau tự chọn.
 - **Chỉ tính lời người dùng được trích nguyên văn.** Câu trả lời trong file task không có trích dẫn, hoặc trông như do người khác viết thay, thì coi như chưa trả lời và hỏi lại.
@@ -85,16 +85,15 @@ Dòng nào chưa có nguồn thì **chỉ** trả về mục sau rồi dừng. N
 ### Câu hỏi cho Tech Lead
 Từng dòng còn thiếu, kèm điều đã biết từ người dùng ảnh hưởng tới lựa chọn: quy mô, chi phí, kỹ năng, thời hạn.
 
-**Giao diện** cũng phải có nguồn. Chọn một:
+**Giao diện ghi theo từng chức năng**, mỗi chức năng một dòng. Một yêu cầu có thể có nhiều loại:
 
-| Giao diện | Khi nào | Bản nháp giao diện |
+| Loại | Khi nào | Bản nháp |
 |---|---|---|
-| `không có` | Không ai nhìn thấy thay đổi | không cần |
-| `y hệt` | Chuyển công nghệ, viết lại, tối ưu. Ảnh bản cũ là chuẩn, khác là lỗi | không cần |
-| `theo web đang có` | Thêm hoặc sửa trên web có sẵn, giữ phong cách cũ | cần khi có màn hình mới hoặc đổi luồng |
-| `sáng tạo` | **Chỉ khi người dùng nói rõ** là để AI tự nghĩ, hoặc web mới chưa có gì và họ đồng ý | cần |
+| `migration` | Chuyển công nghệ, viết lại, tối ưu. Phải y hệt bản đang chạy, theo skill `migrate-ui` của bộ tech. Bộ tech chưa có skill này thì Tech Lead nêu cách so hai bản | không cần |
+| `thiết kế` | Thêm hoặc sửa màn hình, theo skill `design-ui` | cần khi có màn hình mới hoặc đổi luồng |
+| `không có` | Người dùng không nhìn thấy thay đổi | không cần |
 
-Người dùng không nói gì về giao diện thì không bao giờ là `sáng tạo`.
+Loại `thiết kế` trên web đang có thì giữ phong cách cũ. **Chỉ sáng tạo phong cách mới khi người dùng nói rõ** là để AI tự nghĩ, hoặc web mới chưa có gì và họ đồng ý. Họ không nhắc tới giao diện thì không bao giờ là sáng tạo. Vừa chuyển công nghệ vừa muốn đổi giao diện thì tách thành hai dòng. Không rõ loại nào thì hỏi, không đoán.
 
 ## 4. Trình tài liệu
 
@@ -102,6 +101,7 @@ Không còn mục chưa rõ, không còn dòng thiếu nguồn thì trả về c
 
 ### Xác nhận cách hiểu của BA
 - Kể lại một lần dùng thật từ đầu tới cuối, đủ để người dùng thấy ngay chỗ nào hiểu sai.
+- Từng câu đã hỏi: hiểu câu trả lời thế nào và dẫn tới quyết định gì.
 - **Tách riêng** điều người dùng đã nói và điều là đề xuất đang chờ họ chốt.
 - Điều đang hiểu là **không** làm.
 
@@ -111,8 +111,8 @@ Không còn mục chưa rõ, không còn dòng thiếu nguồn thì trả về c
 - **Mục tiêu:** ai cần, để làm gì, một câu.
 - **Trong phạm vi / ngoài phạm vi.**
 - **Tiêu chí nghiệm thu:** AC1, AC2... theo dạng "Khi <điều kiện>, <ai> làm <gì>, thì <kết quả quan sát được>". Mỗi AC ghi căn cứ.
-- **Giao diện:** một trong bốn giá trị ở trên.
-- **Bản nháp giao diện:** `cần` hoặc `không cần`. Hook đọc dòng này nên viết đúng chữ.
+- **Giao diện:** bảng chức năng, loại, giữ phong cách cũ hay làm mới, AC liên quan.
+- **Bản nháp giao diện:** `cần` khi có ít nhất một dòng cần, còn lại `không cần`. Hook đọc dòng này nên viết đúng chữ.
 - **Giả định đã được đồng ý:** ghi "không" nếu không có.
 
 **Kiến trúc**
