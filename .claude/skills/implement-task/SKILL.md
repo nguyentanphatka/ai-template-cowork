@@ -2,7 +2,9 @@
 description: Code và viết test theo thiết kế đã được duyệt, rồi ghi chú bàn giao. Dùng khi thiết kế đã duyệt, hoặc khi sửa lỗi do reviewer và QC báo.
 ---
 
-1. **Kiểm tra đầu vào:** thiết kế phải được duyệt. Đọc thiết kế và code quanh chỗ sẽ sửa, theo đúng quy ước đang có. File task đã có mục Thực hiện thì làm tiếp từ task còn dở, không làm lại từ đầu. Có UI thì đọc `docs/design.md` và chỉ dùng token trong đó.
+1. **Kiểm tra đầu vào:** thiết kế phải được duyệt. Đọc thiết kế và code quanh chỗ sẽ sửa, theo đúng quy ước đang có. File task đã có mục Thực hiện thì làm tiếp từ task còn dở, không làm lại từ đầu.
+   - Task `FE`: làm theo bản mẫu trong `docs/design/<ten-ngan>/`, chỉ dùng biến trong `docs/design/tokens.css`. Dữ liệu giả đúng theo hợp đồng API và đặt ở một chỗ để dễ thay.
+   - Task ghép: gỡ hết dữ liệu giả, tìm lại trong code để chắc không còn sót.
 2. **Làm từng task theo thứ tự.** Với mỗi task:
    - Viết test cho AC khi test được. Sửa lỗi thì viết test tái hiện lỗi trước.
    - Viết code nhỏ nhất làm test đạt.

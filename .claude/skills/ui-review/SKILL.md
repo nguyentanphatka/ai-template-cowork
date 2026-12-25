@@ -1,28 +1,48 @@
 ---
-description: Soát giao diện qua ảnh chụp, đối chiếu docs/design.md. Dùng sau khi QC đã chụp màn hình, trước khi merge.
+description: Soát giao diện qua ảnh chụp. Soát sớm xem đúng thiết kế chưa, nghiệm thu xem có đáp ứng yêu cầu ban đầu không. Dùng sau khi QC đã chụp màn hình, trước khi merge.
 ---
 
-Đầu vào là đường dẫn ảnh và `docs/design.md`. Mở từng ảnh để xem, không suy ra giao diện từ code. Thiếu ảnh của trang, kích thước hoặc trạng thái nào thì ghi là chưa kiểm được. Chỉ đọc, không sửa.
+Mở từng ảnh để xem, không suy ra giao diện từ code. Thiếu ảnh của trang, kích thước hoặc trạng thái nào thì ghi là chưa kiểm được. Chỉ đọc, không sửa.
 
-Kiểm theo thứ tự:
+Người điều phối nói rõ đang ở chế độ nào.
 
-1. **Token:** màu, font, cỡ chữ, spacing, radius trên ảnh đúng `docs/design.md`. Tìm trong code giá trị viết cứng nằm ngoài token.
-2. **Dấu riêng:** thấy được ở những chỗ `docs/design.md` đã ghi.
-3. **Mục Cấm:** đếm số mục bị vi phạm.
-4. **Thứ bậc:** nhìn vào thấy ngay việc chính của trang. Không có nhiều thứ cùng tranh nhau nổi bật.
-5. **Kích thước:** ở 375, 768, 1440 không cắt chữ, không chồng lấn, bố cục vẫn hợp lý. Vùng chạm trên mobile từ 44px. Tràn ngang do QC đo, không kết luận từ ảnh.
-6. **Trạng thái:** hover, focus, disabled, loading, rỗng, lỗi.
-7. **Tiếp cận:** tương phản chữ 4.5:1, thẻ HTML đúng nghĩa, nút chỉ có icon phải có nhãn, focus nhìn thấy được.
-8. **Nội dung:** dấu tiếng Việt không vỡ, nút nói đúng việc nó làm, không còn chữ mẫu.
+## Chế độ 1: Soát sớm
 
-`docs/design.md` không quy định thì xếp vào Góp ý, không tự đặt luật mới. Không báo điều chỉ là sở thích.
+Trả lời câu hỏi **"làm có đúng thiết kế không?"**. Đầu vào: ảnh ứng dụng, ảnh và HTML bản mẫu trong `docs/design/<ten-ngan>/`, `docs/design.md`.
+
+1. **Đúng bản mẫu:** đủ màn hình, đủ trạng thái, đúng bố cục và thứ bậc.
+2. **Token:** màu, font, cỡ chữ, spacing, radius theo `docs/design/tokens.css`. Tìm trong code giá trị viết cứng.
+3. **Dấu riêng và mục Cấm** trong `docs/design.md`: dấu riêng thấy được đúng chỗ, đếm số mục Cấm bị vi phạm.
+4. **Kích thước:** ở 375, 768, 1440 không cắt chữ, không chồng lấn, bố cục vẫn hợp lý. Vùng chạm trên mobile từ 44px. Tràn ngang do QC đo, không kết luận từ ảnh.
+5. **Tiếp cận:** tương phản chữ 4.5:1, thẻ HTML đúng nghĩa, nút chỉ có icon phải có nhãn, focus nhìn thấy được.
+6. **Nội dung:** dấu tiếng Việt không vỡ, không còn chữ mẫu.
+
+## Chế độ 2: Nghiệm thu
+
+Trả lời câu hỏi **"người dùng có làm được việc họ cần không?"**. Đầu vào: yêu cầu gốc nguyên văn, mục Yêu cầu đã duyệt, ảnh ứng dụng đã ghép dữ liệu thật.
+
+1. **Từng AC:** ảnh nào chứng minh, đạt hay không. Không có ảnh thì là chưa kiểm được, không phải đạt.
+2. **Đi thử:** đóng vai người dùng trong yêu cầu, đi từ điểm vào tới lúc xong việc qua ảnh. Ghi mọi chỗ phải đoán, phải quay lại, hoặc không biết đã xong chưa.
+3. **So với yêu cầu gốc:** ý nào người dùng đã nói mà sản phẩm không có, thứ gì sản phẩm có mà không ai yêu cầu.
+
+## Quy tắc báo lỗi
+
+- `docs/design.md` và yêu cầu không quy định thì xếp vào Góp ý, không tự đặt luật mới. Không báo điều chỉ là sở thích.
+- Mỗi phát hiện gắn **một nguyên nhân**, vì lỗi được trả về theo nguyên nhân:
+  - `[code]`: ứng dụng khác bản mẫu.
+  - `[thiết kế]`: đúng bản mẫu nhưng khó dùng hoặc không đáp ứng AC.
+  - `[yêu cầu]`: yêu cầu thiếu, mâu thuẫn, hoặc lệch với yêu cầu gốc.
+  - `[dữ liệu]`: API thiếu trường, sai giá trị, sai thứ tự.
+- Lỗi cần thao tác mới thấy thì thêm nhãn `[cần QC tái hiện]`.
 
 ## Kết quả
 
 ### UI Review
-- **Kết luận:** ĐẠT hoặc CẦN SỬA. CẦN SỬA khi có lỗi Chặn hoặc Nên sửa.
-- **Phát hiện:** mỗi mục gồm ảnh, vị trí, mục bị vi phạm, cách sửa ngắn nhất, và một nhãn: `[thấy trên ảnh]` hoặc `[cần QC tái hiện]`.
-  - **Chặn:** không dùng được, không đọc được, vỡ bố cục.
-  - **Nên sửa:** lệch token, thiếu dấu riêng, vi phạm từ 2 mục Cấm, thiếu trạng thái, lỗi tiếp cận.
+- **Chế độ:** Soát sớm hoặc Nghiệm thu.
+- **Kết luận:** ĐẠT hoặc CẦN SỬA. CẦN SỬA khi có lỗi Chặn hoặc Nên sửa, hoặc có AC không đạt.
+- **Bảng AC** (chỉ Nghiệm thu): mã AC, ảnh, đạt / không đạt / chưa kiểm được, lý do.
+- **Phát hiện:** nguyên nhân, ảnh, vị trí, mục bị vi phạm, cách sửa ngắn nhất.
+  - **Chặn:** không làm được việc chính, không đọc được, vỡ bố cục.
+  - **Nên sửa:** lệch bản mẫu, thiếu dấu riêng, vi phạm từ 2 mục Cấm, thiếu trạng thái, lỗi tiếp cận, chỗ người dùng phải đoán.
   - **Góp ý:** không bắt buộc.
 - **Chưa kiểm được:** ảnh hoặc trạng thái còn thiếu.

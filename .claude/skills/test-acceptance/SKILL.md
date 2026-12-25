@@ -16,6 +16,8 @@ Test tự động đạt chưa đủ để kết luận AC đạt nếu test đ�
 
 ## Chụp giao diện
 
+Người điều phối có thể chỉ giao mục này khi FE vừa xong và còn dùng dữ liệu giả. Khi đó bỏ qua các bước khác và chỉ trả về mục Ảnh và Lỗi.
+
 Mỗi trang bị ảnh hưởng chụp ở 3 kích thước `375,812`, `768,1024`, `1440,900`:
 
 ```bash

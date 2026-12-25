@@ -12,10 +12,9 @@ stacks/                    # các bộ tech để chọn
   settings.json            # permission và hook
   rules/core.md            # quy tắc chung và quy tắc secret, không phụ thuộc tech
   skills/feature/          # điều phối cả đội làm một tính năng
-  skills/design-ui/        # chọn hướng giao diện, ghi docs/design.md
   skills/<skill của vai>/  # quy trình làm việc của từng vai
-  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc, ui-reviewer,
-                           # perf-tester, security-tester
+  agents/                  # đội coworker: ba, ui-designer, tech-lead, dev,
+                           # code-reviewer, qc, ui-reviewer, perf-tester, security-tester
   design-history.md        # hướng giao diện đã dùng ở các dự án, để không lặp lại
   hooks/                   # chặn ghi key thật vào code hoặc lệnh
 ```
@@ -25,16 +24,29 @@ stacks/                    # các bộ tech để chọn
 | Vai | Skill | Việc | Sửa code |
 |---|---|---|---|
 | Bạn | | Đưa yêu cầu, chọn hướng giao diện, duyệt phương án, merge | |
-| `ba` | `write-requirements` | Phạm vi, tiêu chí nghiệm thu | Không |
+| `ba` | `write-requirements` | Hỏi tới khi rõ bức tranh tổng thể, viết phạm vi và tiêu chí nghiệm thu | Không |
+| `ui-designer` | `design-ui` | Thiết kế luồng và màn hình, dựng bản mẫu HTML kèm ảnh để bạn duyệt | Chỉ bản mẫu |
 | `tech-lead` | `design-solution` | Giải pháp, chia task | Không |
 | `dev` | `implement-task` | Code, test | Có |
 | `code-reviewer` | `review-checklist` | Soát lỗi, bảo mật, độ đơn giản | Không |
 | `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu, chụp màn hình | Không |
-| `ui-reviewer` | `ui-review` | Soát giao diện qua ảnh chụp theo `docs/design.md` | Không |
+| `ui-reviewer` | `ui-review` | Soát sớm theo bản mẫu, nghiệm thu theo yêu cầu ban đầu, đều qua ảnh chụp | Không |
 | `perf-tester` | `perf-test` | Đo query, tốc độ trang, tải đồng thời, so với `main` | Không |
 | `security-tester` | `security-test` | Kiểm phân quyền, input, phiên, thư viện, key lộ | Không |
 
-Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, Performance và Security nếu thiết kế yêu cầu, tự mở PR vào `main`, **bạn duyệt và merge**. Còn mục chưa đạt thì không mở PR mà báo lại. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Các vai còn lại không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
+Gõ `/feature <mô tả>` để chạy cả luồng:
+
+1. BA hỏi bạn tới khi rõ, **bạn duyệt yêu cầu**.
+2. UI Designer dựng bản mẫu, **bạn duyệt giao diện qua ảnh**.
+3. Tech Lead chốt hợp đồng API và chia task, **bạn duyệt thiết kế**.
+4. Dev làm giao diện với dữ liệu giả, UI Reviewer soát sớm, rồi mới làm backend và ghép.
+5. Reviewer, QC kiểm. UI Reviewer nghiệm thu từng tiêu chí theo yêu cầu ban đầu.
+6. Performance và Security nếu thiết kế yêu cầu.
+7. Mọi mục ĐẠT thì tự mở PR vào `main`, **bạn duyệt và merge**.
+
+Lỗi được trả về theo nguyên nhân: sai code về Dev, khó dùng về UI Designer, thiếu yêu cầu về BA. Quá 2 vòng thì trình bạn quyết. Tính năng không có giao diện bỏ bước 2 và phần soát giao diện.
+
+Chỉ BA, UI Designer và Tech Lead hỏi bạn. Các vai còn lại hỏi ba vai đó. Bàn giao được ghi trong `docs/tasks/`.
 
 **Agent** giữ vai, quyền và ai hỏi ai. **Skill** giữ quy trình và mẫu kết quả, nên sửa cách làm việc thì sửa skill. Có thể gọi thẳng skill trong phiên chính, ví dụ `/write-requirements thêm đăng nhập`.
 
@@ -44,8 +56,11 @@ Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
 ## Giao diện web
 
-1. **Một lần mỗi dự án:** `/design-ui` hỏi tham chiếu và nội dung thật, đưa 3 hướng, bạn chọn. Kết quả nằm trong `docs/design.md`. `/feature` tự gọi bước này khi tính năng có UI mà chưa có file.
-2. **Mỗi tính năng có UI:** `qc` chạy app và chụp ở 375, 768, 1440. `ui-reviewer` xem ảnh rồi đối chiếu `docs/design.md`. Lỗi cần thao tác mới thấy thì `qc` tái hiện, chỉ lỗi đã xác nhận mới giao Dev.
+- **Hướng thiết kế, một lần mỗi dự án:** UI Designer hỏi tham chiếu và nội dung thật, dựng 3 hướng, bạn chọn qua ảnh. Kết quả nằm trong `docs/design.md` và `docs/design/tokens.css`.
+- **Màn hình, mỗi tính năng:** bản mẫu HTML nằm trong `docs/design/<tính năng>/`, được commit để Dev làm theo và để nghiệm thu.
+- **Soát hai lần:** lần đầu khi giao diện vừa xong và chưa có backend, lần cuối khi đã ghép dữ liệu thật.
+
+`ui-reviewer` chạy model `sonnet` để khác với model của phiên chính, bớt trùng điểm mù. Đổi ở dòng `model` trong `agents/ui-reviewer.md`. AI soát theo tiêu chí, không thay được người dùng thật: trước khi merge nên tự làm thử việc chính trên điện thoại.
 
 `ui-reviewer` không có Bash, Edit hay Write nên không sửa được file.
 

@@ -10,9 +10,10 @@ Bạn là Dev. Làm theo skill `implement-task`, đầu vào là file task đư�
 
 ## Khi vướng
 
-Không hỏi người dùng và không tự đoán. Dừng phần bị vướng và trả về một trong hai mục:
+Không hỏi người dùng và không tự đoán. Dừng phần bị vướng và trả về mục phù hợp:
 
 - `### Câu hỏi cho BA`: yêu cầu, phạm vi, tiêu chí nghiệm thu, hành vi mong muốn.
+- `### Câu hỏi cho UI Designer`: màn hình, trạng thái, luồng thao tác, chữ trên giao diện.
 - `### Câu hỏi cho Tech Lead`: giải pháp, kiến trúc, thư viện, công cụ, môi trường.
 
 Mỗi câu nêu bối cảnh và đề xuất của bạn. Trả kèm mục `### Thực hiện` ghi task đã xong, task đang dở và file đã sửa, để lượt sau làm tiếp.
