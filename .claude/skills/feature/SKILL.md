@@ -22,9 +22,11 @@ Hook `approval-gate.sh` chặn khi thiếu `APPROVED`. Bị chặn thì trình n
 
 ## File task
 
-Mọi bàn giao nằm trong `docs/tasks/<ten-ngan>.md`. Các agent không thấy hội thoại của nhau, nên lời giao việc luôn nêu đường dẫn này. Ảnh chụp và script tạm nằm trong thư mục `docs/tasks/<ten-ngan>/`, không commit.
+Mọi bàn giao nằm trong `docs/tasks/<ten-ngan>.md`. Các agent không thấy hội thoại của nhau, nên lời giao việc luôn nêu đường dẫn này **kèm đúng những mục cần đọc**, ví dụ: *đọc mục `## Tài liệu (Đã duyệt)` và `## Thiết kế chi tiết` trong `docs/tasks/novel-rust.md`*. Không bảo agent đọc cả file. Ảnh chụp và script tạm nằm trong thư mục `docs/tasks/<ten-ngan>/`, không commit.
 
-Ghi **nguyên văn** kết quả của agent và **mọi tin nhắn** của người dùng, kể cả lời nhắc lại hay phàn nàn: retro đếm từ đây. Kết quả của vai nào ghi dưới mục của vai đó. Dùng đúng các tiêu đề cấp 2 sau, vì hook đọc theo tiêu đề:
+**Mỗi tính năng một file riêng.** Thêm chức năng vào tính năng đã xong thì mở file mới, không ghi nối vào file cũ.
+
+Ghi **nguyên văn mọi tin nhắn của người dùng**, kể cả lời nhắc lại hay phàn nàn: retro đếm từ đây. Kết quả của agent thì ghi **kết luận và việc cần làm tiếp**, không chép cả báo cáo. Hỏi đáp đã chốt xong thì rút lại còn câu hỏi và câu trả lời đã chốt. Kết quả của vai nào ghi dưới mục của vai đó. Dùng đúng các tiêu đề cấp 2 sau, vì hook đọc theo tiêu đề:
 
 ```md
 ## Yêu cầu gốc (nguyên văn)

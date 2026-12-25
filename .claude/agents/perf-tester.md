@@ -1,6 +1,7 @@
 ---
 name: perf-tester
 description: Đo tốc độ database và web, so nhánh hiện tại với main. Dùng sau khi QC đạt, khi thay đổi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 skills:
   - perf-test

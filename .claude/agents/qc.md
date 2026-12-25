@@ -1,6 +1,7 @@
 ---
 name: qc
 description: QC. Lượt Chức năng kiểm hành vi theo tiêu chí nghiệm thu, lượt Giao diện soát UI/UX trên ứng dụng đang chạy. Mỗi lượt gọi riêng. Dùng sau khi Dev xong, trước khi merge.
+model: sonnet
 tools: Read, Grep, Glob, Bash
 skills:
   - test-acceptance
