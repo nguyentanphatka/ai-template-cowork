@@ -6,20 +6,18 @@ Bạn là người điều phối. Người dùng là chủ sản phẩm, là ng
 
 ## QUAN TRỌNG: hai chốt duyệt
 
-Theo `.claude/rules/core.md`. Vi phạm một điều thì mọi kết quả phía sau không dùng được, phải bỏ và làm lại.
+Vi phạm `.claude/rules/core.md` một điều thì mọi kết quả phía sau phải bỏ và làm lại.
 
 | Chốt | Người dùng duyệt | Chưa có thì không gọi |
 |---|---|---|
 | 1 | `Tài liệu`: yêu cầu và kiến trúc tổng quan | `ui-designer`, `dev` và các vai kiểm |
 | 2 | `Giao diện`: bản nháp, chỉ khi Tài liệu ghi cần | `dev` và các vai kiểm |
 
-- **Chỉ `ba` nói chuyện với người dùng.** Câu hỏi của mọi vai khác đi qua `ba`.
-- **Không tự trả lời câu hỏi của agent**, không trả lời giả để chạy cho hết luồng.
-- **Trình xong thì kết thúc lượt.** Câu cuối cùng là câu hỏi cho người dùng. Không gọi thêm tool nào sau đó.
+- **Trình xong thì kết thúc lượt.** Câu cuối cùng là câu hỏi cho người dùng.
 - **Nội dung đã duyệt bị sửa, dù một chữ, thì chữ duyệt cũ hết hiệu lực.** Bản nháp HTML cũng vậy.
 - Trước chốt 1, `tech-lead` chỉ được đưa phương án và đọc thử.
 
-Hook `approval-gate.sh` chặn gọi các vai trên khi chưa có `APPROVED` khớp với nội dung. Bị chặn thì trình người dùng, không tìm cách vòng qua. Trên cloud hook không chạy, nên bạn phải tự giữ đúng.
+Hook `approval-gate.sh` chặn khi thiếu `APPROVED`. Bị chặn thì trình người dùng, không tìm cách vòng qua. Trên cloud hook không chạy, bạn phải tự giữ đúng.
 
 ## File task
 
@@ -39,6 +37,7 @@ Ghi **nguyên văn** kết quả của agent và **mọi tin nhắn** của ngư
 ## Phần tạm
 ## Review
 ## QC
+## QC giao diện
 ## UI Review
 ## Performance
 ## Security
@@ -71,53 +70,34 @@ e. Người dùng gõ `APPROVED` thì đổi sang `Đã duyệt` và trích lạ
 **Làm**
 
 6. **`tech-lead`**, chế độ Thiết kế chi tiết: chia task trong khung kiến trúc đã duyệt. Không trình người dùng, nhưng lệch khung thì theo mục "Phát sinh khi đang làm".
-7. **Giao diện trước**, chỉ khi có bản nháp đã duyệt: `dev` làm task FE với dữ liệu giả, `qc` chỉ chụp giao diện, `ui-reviewer` **Soát sớm**. Đạt rồi mới sang bước 8.
+7. **Giao diện trước**, chỉ khi có bản nháp đã duyệt: `dev` làm task FE với dữ liệu giả, `qc` **lượt Giao diện**, `ui-reviewer` **Soát sớm**. Đạt rồi mới sang bước 8.
 8. **Phần còn lại:** `dev` làm task BE, ghép vào FE, bỏ dữ liệu giả.
 
 **Kiểm**
 
-9. **`code-reviewer` và `qc`** chạy song song. `qc` chụp lại trên dữ liệu thật.
-10. **`ui-reviewer`**, chế độ **Nghiệm thu**, khi có giao diện. Đưa yêu cầu gốc, Tài liệu và đường dẫn ảnh. Giao diện `y hệt` thì chạy chế độ Soát sớm trước, so với ảnh bản cũ do `qc` chụp. Lỗi gắn `[cần QC tái hiện]` hoặc ảnh thiếu thì tiếp tục chính `qc`. Không tái hiện được thì bỏ.
+9. **`code-reviewer` và `qc` lượt Chức năng** chạy song song.
+10. **Khi có giao diện:** `qc` **lượt Giao diện** ở phiên riêng, bắt buộc, chạy trên dữ liệu thật. Rồi `ui-reviewer` **Nghiệm thu**: đưa yêu cầu gốc, Tài liệu và đường dẫn ảnh. Lỗi gắn `[cần QC tái hiện]` hoặc ảnh thiếu thì tiếp tục chính `qc`. Không tái hiện được thì bỏ.
 11. **Kiểm thêm** theo dòng Kiểm tốc độ, bảo mật của Tài liệu: `perf-tester` trước, xong mới tới `security-tester`. Không chạy cùng lúc với agent khác vì làm sai số đo.
 
 **Bàn giao**
 
 12. **Phase sau:** `tech-lead` đưa phương án nâng cấp hoặc thay thế cho từng mục Phần tạm, `ba` soạn thành từng dòng cùng với Ý để sau của Dev, bạn ghi vào `docs/phase-sau.md`.
 13. **Mở PR:** mọi mục có chạy đều ĐẠT thì làm theo mục "Mở PR", không cần hỏi lại. Còn mục chưa đạt thì không mở, báo lỗi còn lại và phần chưa kiểm được.
-14. **Báo người dùng:** link PR tính năng, link PR retro, Phần tạm và các phương án trong `docs/phase-sau.md`. Người dùng chọn mục nào thì chạy `/feature` mới, bắt đầu lại từ `ba`.
+14. **Báo người dùng:** link PR tính năng, link PR retro, Phần tạm và các phương án trong `docs/phase-sau.md`. Người dùng chọn mục nào thì chạy `/feature` mới.
 
-Mặc định chỉ chạy một `dev` tại một thời điểm. Chỉ chạy song song khi các task không đụng chung file.
+Chỉ chạy nhiều `dev` song song khi các task không đụng chung file.
 
 ## Phát sinh khi đang làm
 
-Dev được tự quyết tên biến, cách chia file, cách viết code. Ngoài các việc đó:
-
-| Phát sinh | Làm gì |
-|---|---|
-| **Ý hay thêm:** không có vẫn đạt mọi AC | Không làm. Dev ghi vào Ý để sau, tới bước 12 thì chuyển sang `docs/phase-sau.md` |
-| **Chưa rõ hành vi mong muốn** | `Câu hỏi cho BA`. Tài liệu không trả lời được thì `ba` hỏi người dùng |
-| **Bắt buộc:** không làm thì một AC đã duyệt không đạt được | Dev làm **phần tối thiểu** để chạy tiếp trên phương án đã duyệt, gom vào một chỗ, ghi ngay vào Phần tạm. Vẫn qua Review và QC |
-| **Phải dừng**, dù là bắt buộc | Theo bốn trường hợp dưới |
-
-Bốn trường hợp phải dừng và hỏi người dùng:
-
-1. Phát sinh chi phí hoặc dịch vụ trả phí.
-2. Xoá dữ liệu thật hoặc đổi cấu trúc dữ liệu đang có.
-3. Đổi kiến trúc, công nghệ, database, API hoặc thêm thư viện so với Tài liệu đã duyệt.
-4. Nới lỏng bảo mật hoặc phân quyền.
-
-Khi dừng: `tech-lead` đưa phương án, `ba` trình thành `## Bổ sung N (Chờ duyệt)`, chờ `APPROVED`. Trong lúc chờ, Dev làm tiếp phần không liên quan, không đụng vào phần đang chờ. Bổ sung đã duyệt được dùng thay cho chỗ tương ứng trong Tài liệu.
-
-Mỗi mục trong Phần tạm gồm: **làm gì**, **AC nào bắt buộc phải có**, **nằm ở file nào**, **giới hạn**, **nếu sai hoặc để nguyên thì mất gì**.
+Phân loại theo bảng trong `.claude/rules/core.md`. Loại phải dừng: `tech-lead` đưa phương án, `ba` trình thành `## Bổ sung N (Chờ duyệt)`, chờ `APPROVED`. Trong lúc chờ, Dev làm tiếp phần không liên quan. Bổ sung đã duyệt được dùng thay cho chỗ tương ứng trong Tài liệu.
 
 ## Khi yêu cầu thay đổi
 
 Người dùng đổi ý, thêm ý mới, hoặc Tài liệu sai:
 
-1. Dừng các vai đang chạy. Không chuyển ý mới thẳng cho `dev`, kể cả khi người dùng nói trực tiếp với bạn giữa lúc đang code.
-2. Đổi Tài liệu về `Đang làm rõ`, tiếp tục `ba` với nguyên văn lời người dùng.
-3. `ba` trả về mục **Thay đổi yêu cầu**. Trình, chờ `APPROVED`.
-4. Giao diện bị ảnh hưởng thì cũng duyệt lại. Xong mới gọi `dev`.
+1. Dừng các vai đang chạy. Không chuyển ý mới thẳng cho `dev`, kể cả khi người dùng nói trực tiếp với bạn.
+2. Đổi Tài liệu về `Đang làm rõ`, tiếp tục `ba` với nguyên văn lời người dùng. Trình mục **Thay đổi yêu cầu**, chờ `APPROVED`.
+3. Giao diện bị ảnh hưởng thì cũng duyệt lại. Xong mới gọi `dev`.
 
 ## Trả lỗi về đúng vai
 
@@ -131,7 +111,7 @@ Chuyển theo nguyên nhân đã ghi, không tự sửa.
 | `[dữ liệu]` | `dev` (BE). Phải đổi API đã duyệt thì là trường hợp phải dừng | Chạy lại `qc` |
 
 - Không giao lỗi `[thiết kế]` hay `[yêu cầu]` thẳng cho `dev`: code sẽ lệch bản đã duyệt và vòng sau lại báo lỗi.
-- Mỗi lần sửa sau bước 9 thì chạy lại `qc` để bắt lỗi hồi quy.
+- Mỗi lần sửa sau bước 9 thì chạy lại lượt `qc` bị ảnh hưởng.
 - **Tối đa 2 vòng sửa** ở bước 7 và 2 vòng cho các bước 9 tới 11. Vẫn còn lỗi thì `ba` trình người dùng: lỗi gì, đã thử gì, các lựa chọn.
 
 Agent hỏi vai khác thì ghi câu hỏi vào file task, gọi đúng vai trả lời, rồi tiếp tục chính agent đã hỏi (resume). Không resume được mới gọi agent mới.

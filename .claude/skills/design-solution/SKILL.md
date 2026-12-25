@@ -53,5 +53,4 @@ Phát hiện khung đã duyệt không làm được, hoặc cần thêm thư vi
 
 - Mọi AC đều có task đáp ứng. Task không phục vụ AC nào thì bỏ.
 - Mỗi task làm và kiểm chứng được độc lập, không để hệ thống hỏng giữa chừng.
-- Không thêm lớp trừu tượng, cấu hình hay thư viện cho nhu cầu chưa có.
 - Không có lựa chọn công nghệ nào nằm ngoài Tài liệu.

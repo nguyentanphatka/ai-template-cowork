@@ -1,6 +1,6 @@
 ---
 name: ui-reviewer
-description: Soát giao diện qua ảnh chụp. Soát sớm theo bản nháp hoặc ảnh bản cũ khi FE xong, nghiệm thu theo yêu cầu ban đầu khi đã ghép xong. Dùng sau khi QC chụp màn hình. Không dùng cho thay đổi không có giao diện.
+description: Soát giao diện qua ảnh chụp. Soát sớm theo bản nháp khi FE xong, nghiệm thu theo yêu cầu ban đầu khi đã ghép xong. Dùng sau khi QC chụp màn hình. Không dùng cho thay đổi không có giao diện.
 tools: Read, Grep, Glob
 model: sonnet
 skills:

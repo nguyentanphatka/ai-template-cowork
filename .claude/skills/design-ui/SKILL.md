@@ -4,13 +4,15 @@ description: Thiết kế giao diện. Chọn hướng cho dự án (docs/design
 
 Người dùng duyệt **bằng ảnh**, không bằng mô tả. Bản nháp là HTML tĩnh với nội dung thật, không phải code của ứng dụng.
 
-Theo dòng **Giao diện** trong Tài liệu đã duyệt:
+Chỉ thiết kế chức năng ghi loại `thiết kế` trong Tài liệu. Loại `migration` không phải việc của bạn: dừng và báo lại.
 
-| Giao diện | Làm gì |
+| Dự án | Làm gì |
 |---|---|
-| `không có`, `y hệt` | Không thiết kế. Dừng và báo lại người điều phối |
-| `theo web đang có` | Làm phần B. Chụp vài màn hình đang chạy trước, dùng lại đúng màu, chữ, khoảng cách, thành phần của chúng. Không đổi phong cách, không dựng hướng mới |
-| `sáng tạo` | Chưa có `docs/design.md` thì làm phần A, được chọn hướng rồi mới làm phần B |
+| Web mới, hoặc Tài liệu yêu cầu làm mới giao diện | Làm phần A, được chọn hướng rồi mới làm phần B |
+| Đã có `docs/design.md` | Làm phần B theo file đó |
+| Web đang chạy, chưa có `docs/design.md` | Chụp vài màn hình, rút ra `tokens.css` và `docs/design.md` đúng như đang có, rồi làm phần B |
+
+**Luôn tra `ui-ux-pro-max`** cho từng thành phần chính: form, bảng, biểu đồ, điều hướng, trạng thái lỗi và rỗng. Nó chỉ gợi ý, thứ tự ưu tiên ghi trong skill đó.
 
 Điều Tài liệu không nói mà bản nháp phải chọn thì liệt kê ra cho người dùng thấy, không giấu.
 
@@ -22,7 +24,7 @@ Thiếu mục nào thì **chỉ** đưa ra `### Câu hỏi cho BA` rồi dừng,
 - Nội dung thật: tên, chữ, số liệu, ảnh.
 - Thiết bị dùng nhiều nhất.
 
-Đọc `.claude/design-history.md` để biết font, màu, bố cục đã dùng. Phiên có skill `frontend-design` thì nạp nó.
+Đọc `.claude/design-history.md` để biết font, màu, bố cục đã dùng.
 
 Dựng **3 hướng cho cùng một màn hình chính**:
 
@@ -56,7 +58,7 @@ Mục "Cấm" chép từ danh sách dưới, bỏ mục người dùng đã yêu
 
 1. **Luồng trước, màn hình sau.** Viết từng bước người dùng làm, từ điểm vào tới khi xong việc. Bỏ bước nào được thì bỏ.
 2. **Mỗi màn hình một việc chính.** Ghi rõ việc đó, rồi mới sắp xếp: thứ cần cho việc chính nổi nhất, thứ hiếm dùng thì ẩn bớt.
-3. **Dựng HTML** trong `docs/design/<ten-ngan>/<man-hinh>.html`, dùng `../tokens.css`. Chưa có file này thì tạo từ giá trị của web đang chạy. Không viết cứng màu, font hay khoảng cách. Dùng lại thành phần đã có ở màn hình khác.
+3. **Dựng HTML** trong `docs/design/<ten-ngan>/<man-hinh>.html`, dùng `../tokens.css`. Không viết cứng màu, font hay khoảng cách. Dùng lại thành phần đã có ở màn hình khác.
 4. **Đủ trạng thái:** bình thường, đang tải, rỗng, lỗi, không có quyền. Trạng thái có bố cục khác thì làm file riêng `<man-hinh>-<trang-thai>.html`.
 5. **Chụp** ở 375 và 1440:
 
@@ -76,7 +78,7 @@ Ai dùng, việc chính, hoàn cảnh dùng, và điều gì quyết định cá
 ### Giao diện
 - **Luồng:** từng bước, điểm vào, điểm kết thúc.
 - **Bảng màn hình:** màn hình, trạng thái, file HTML, ảnh, AC đáp ứng.
-- **Điều bản nháp tự chọn:** chỗ Tài liệu không nói mà bạn phải chọn, lý do. Ghi "không" nếu không có. Ra ngoài phạm vi Tài liệu thì không được chọn, hỏi BA.
+- **Điều bản nháp tự chọn:** chỗ Tài liệu không nói mà bạn phải chọn, lý do, có theo gợi ý nào của `ui-ux-pro-max` không. Ra ngoài phạm vi Tài liệu thì không được chọn, hỏi BA.
 - **Dữ liệu cần:** mỗi màn hình cần trường nào, lọc, sắp xếp, phân trang ra sao. Tech Lead dùng mục này để viết hợp đồng API.
 - **AC không có màn hình:** nêu lý do.
 
