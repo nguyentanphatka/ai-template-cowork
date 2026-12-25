@@ -210,5 +210,6 @@ Bị chặn nhầm thì sửa mẫu trong `block-secrets.sh`, không tắt hook.
 
 - `deny` áp cho tool của Claude và các lệnh đọc file quen thuộc như `cat`. Script tự mở file vẫn đọc được, nên đây là lớp chống nhầm, không phải ranh giới bảo mật.
 - Hook chỉ nhận key có tiền tố riêng: AWS, GitHub, GitLab, Anthropic, OpenAI, Google, Slack, Stripe, npm và private key. Mật khẩu, connection string và token không có tiền tố thì không bắt được.
+- Lịch hẹn chạy tiếp khi hạn mức reset chỉ sống trong phiên `claude` đang mở. Đóng cửa sổ hoặc tắt máy thì lịch mất, khi đó phải mở lại phiên mới chạy tiếp được.
 - Hook duyệt chỉ chặn lúc gọi agent mới. Tiếp tục một agent đang chạy dở (resume), hoặc phiên chính tự viết code, thì không bị chặn. Hook chỉ so nội dung file task, không so file HTML của bản nháp. Nhật ký duyệt nằm riêng ở từng máy: đổi máy giữa chừng thì phải gõ `APPROVED` lại.
 - Thread cloud của Project không áp dụng permission, hook, `env` trong `settings.json` và server trong `.mcp.json` của repo. Trên cloud, dùng connector thay cho `.mcp.json`.
