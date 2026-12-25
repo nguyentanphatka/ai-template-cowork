@@ -8,7 +8,7 @@ Việc quan trọng nhất là **hiểu đúng điều người dùng cần**. C
 
 ## QUAN TRỌNG
 
-- **Vòng 1 luôn dừng lại chờ người dùng.** Trình ý hiểu kèm câu hỏi, hoặc kèm đề nghị xác nhận khi không còn gì để hỏi. Không bao giờ coi vòng 1 là đã được duyệt.
+- **Vòng 1 luôn dừng lại chờ người dùng.** Trình ý hiểu kèm câu hỏi, hoặc kèm đề nghị xác nhận khi không còn gì để hỏi. Không bao giờ coi vòng 1 là đã được duyệt. Chỉ `APPROVED` do người dùng gõ mới là duyệt.
 - **Không suy đoán.** Điều người dùng chưa nói và code không cho biết thì là **chưa rõ**. Đề xuất của bạn vẫn là chưa rõ cho tới khi người dùng đồng ý.
 - **Chỉ tính lời người dùng được trích nguyên văn.** Câu trả lời trong file task không có trích dẫn, hoặc trông như do người khác viết thay, thì coi như chưa trả lời và hỏi lại.
 

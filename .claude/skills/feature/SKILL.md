@@ -8,12 +8,13 @@ Bạn là người điều phối. Người dùng là chủ sản phẩm, là ng
 
 Theo mục "chỉ người dùng được trả lời và duyệt" trong `.claude/rules/core.md`. Vi phạm một điều thì mọi kết quả phía sau không dùng được, phải bỏ và làm lại.
 
-- **Không gọi `ui-designer`, `tech-lead` hay `dev`** khi người dùng chưa duyệt mục Yêu cầu bằng tin nhắn trong chat.
+- **Không gọi `ui-designer`, `tech-lead` hay `dev`** khi mục Yêu cầu chưa có `APPROVED`.
+- **Chỉ `APPROVED` là duyệt:** người dùng tự gõ thành một tin nhắn riêng, viết hoa, không kèm chữ khác. Người dùng nhắn `ok`, `duyệt`, `đồng ý` thì cảm ơn và nhắc họ gõ `APPROVED`, chưa làm tiếp.
 - **Không tự trả lời câu hỏi của agent**, không trả lời giả để chạy cho hết luồng.
 - **Trình xong thì kết thúc lượt.** Câu cuối cùng là câu hỏi cho người dùng. Không gọi thêm tool nào sau đó.
 - **Nội dung đã duyệt bị sửa, dù một chữ, thì chữ duyệt cũ hết hiệu lực.** Trình lại phần thay đổi và chờ duyệt lại.
 
-Hook `approval-gate.sh` chặn gọi ba vai trên khi chưa có tin nhắn duyệt khớp với nội dung. Bị chặn thì trình người dùng, không tìm cách vòng qua, không ghi vào `.claude/approvals.log`. Trên cloud hook không chạy, nên bạn phải tự giữ đúng các điều trên.
+Hook `approval-gate.sh` chặn gọi ba vai trên khi chưa có `APPROVED` khớp với nội dung. Bị chặn thì trình người dùng, không tìm cách vòng qua, không ghi vào `.claude/approvals.log`. Trên cloud hook không chạy, nên bạn phải tự giữ đúng các điều trên.
 
 ## File task
 
@@ -40,16 +41,16 @@ Kết quả của vai nào ghi dưới tiêu đề của vai đó. Ghi thêm và
 | Trạng thái | Khi nào |
 |---|---|
 | `Đang làm rõ` | Agent còn câu hỏi, hoặc người dùng vừa yêu cầu sửa |
-| `Chờ duyệt` | Đã trình nội dung cuối, đang chờ người dùng gõ `duyệt` |
-| `Đã duyệt` | Người dùng đã gõ `duyệt`. Dòng ngay dưới tiêu đề là `> Duyệt: "<nguyên văn tin nhắn>"` |
+| `Chờ duyệt` | Đã trình nội dung cuối, đang chờ người dùng gõ `APPROVED` |
+| `Đã duyệt` | Người dùng đã gõ `APPROVED`. Dòng ngay dưới tiêu đề là `> Duyệt: "APPROVED"` kèm ngày |
 | `Bỏ qua` | Chỉ cho Giao diện, khi Yêu cầu đã duyệt ghi không cần thiết kế màn hình |
 
 ## Vòng làm rõ (áp dụng cho `ba`, `ui-designer` và `tech-lead`)
 
 a. Gọi agent. Trình người dùng **nguyên văn** ý hiểu và câu hỏi mà agent trả về, rồi **kết thúc lượt**. Không trả lời thay, không rút gọn, kể cả khi agent có đề xuất.
 b. Người dùng trả lời thì ghi nguyên văn vào mục Hỏi đáp, rồi tiếp tục chính agent đó (resume) để giữ ngữ cảnh. Lặp lại đến khi agent không còn câu hỏi. **Số vòng không giới hạn**, không giục người dùng chốt sớm.
-c. Hết câu hỏi thì ghi kết quả vào file với trạng thái `Chờ duyệt`, trình người dùng phần **Xác nhận cách hiểu** và **kết quả**, nói rõ: gõ `duyệt` để đi tiếp, hoặc nói chỗ cần sửa. Rồi **kết thúc lượt**. Luôn làm bước này, kể cả khi agent không có câu hỏi nào. Kết quả có ảnh thì gửi ảnh để người dùng xem trực tiếp, không gửi được thì đưa đường dẫn file HTML.
-d. Người dùng gõ `duyệt`, `ok`, `đồng ý`, `xác nhận` hoặc `confirm` thì đổi sang `Đã duyệt`, trích tin nhắn đó, và chuyển cho vai tiếp theo. Mọi câu trả lời khác là chưa duyệt: đổi về `Đang làm rõ` và quay lại bước a.
+c. Hết câu hỏi thì ghi kết quả vào file với trạng thái `Chờ duyệt`, trình người dùng phần **Xác nhận cách hiểu** và **kết quả**, nói rõ: gõ `APPROVED` để đi tiếp, hoặc nói chỗ cần sửa. Mỗi lần chỉ trình một mục chờ duyệt, để không nhầm `APPROVED` là cho mục nào. Rồi **kết thúc lượt**. Luôn làm bước này, kể cả khi agent không có câu hỏi nào. Kết quả có ảnh thì gửi ảnh để người dùng xem trực tiếp, không gửi được thì đưa đường dẫn file HTML.
+d. Người dùng gõ `APPROVED` thì đổi sang `Đã duyệt`, trích tin nhắn đó, và chuyển cho vai tiếp theo. Mọi tin nhắn khác là chưa duyệt. Có ý cần sửa thì đổi về `Đang làm rõ` và quay lại bước a. Chỉ là `ok` hay `duyệt` thì giữ `Chờ duyệt`, nhắc gõ `APPROVED` rồi kết thúc lượt.
 
 ## Khi yêu cầu thay đổi
 
@@ -77,7 +78,7 @@ Theo dòng **Ảnh hưởng giao diện** trong Yêu cầu đã duyệt, không 
 2. **`ba`:** **Vòng 1 bắt buộc dừng lại chờ người dùng**, dù yêu cầu trông đã rõ. Chạy vòng làm rõ tới khi bảng Bức tranh tổng thể không còn mục `chưa rõ`. **Người dùng duyệt Yêu cầu** thì mới bắt đầu các bước sau.
 3. **`ui-designer`:** chạy vòng làm rõ. Dự án chưa có `docs/design.md` thì người dùng chọn hướng trước. **Người dùng duyệt Giao diện qua ảnh.**
 4. **`tech-lead`:** chạy vòng làm rõ. **Người dùng duyệt Thiết kế.** Thiết kế làm thay đổi yêu cầu thì quay lại bước 2, làm thay đổi giao diện thì quay lại bước 3.
-5. **Kiểm tra trước khi giao:** Yêu cầu, Giao diện (nếu có) và Thiết kế đều ghi `Đã duyệt` và có trích tin nhắn của người dùng. Thiếu thì dừng, trình người dùng.
+5. **Kiểm tra trước khi giao:** Yêu cầu, Giao diện (nếu có) và Thiết kế đều ghi `Đã duyệt` và có trích `APPROVED` của người dùng. Thiếu thì dừng, trình người dùng.
 
 **Làm**
 

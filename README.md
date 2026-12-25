@@ -44,7 +44,7 @@ Gõ `/feature <mô tả>` để chạy cả luồng:
 6. Performance và Security nếu thiết kế yêu cầu.
 7. Mọi mục ĐẠT thì tự mở PR vào `main`, **bạn duyệt và merge**.
 
-**Chỉ bạn được duyệt.** Vòng 1 của BA luôn dừng lại chờ bạn. Gõ `duyệt` (hoặc `ok`, `đồng ý`, `xác nhận`, `confirm`) để đi tiếp, mọi câu khác được hiểu là chưa duyệt. Yêu cầu bị sửa sau khi duyệt thì BA trình lại phần thay đổi và chờ bạn duyệt lại. Trên máy local, hook `approval-gate.sh` chặn gọi UI Designer, Tech Lead và Dev khi chưa có tin nhắn duyệt khớp với nội dung. Trên cloud hook không chạy, chỉ còn chỉ dẫn.
+**Chỉ bạn được duyệt.** Vòng 1 của BA luôn dừng lại chờ bạn. Gõ `APPROVED` thành một tin nhắn riêng, viết hoa, không kèm chữ khác để đi tiếp. `ok`, `duyệt`, `đồng ý`, `approved` đều không tính. Yêu cầu bị sửa sau khi duyệt thì BA trình lại phần thay đổi và chờ bạn duyệt lại. Trên máy local, hook `approval-gate.sh` chặn gọi UI Designer, Tech Lead và Dev khi chưa có `APPROVED` khớp với nội dung, và chặn Claude tự ghi nhật ký duyệt bằng lệnh shell. Muốn sửa chính hook này thì bạn tự sửa hoặc tạm tắt hook. Trên cloud hook không chạy, chỉ còn chỉ dẫn.
 
 Lỗi được trả về theo nguyên nhân: sai code về Dev, khó dùng về UI Designer, thiếu yêu cầu về BA. Quá 2 vòng thì trình bạn quyết. Tính năng không có giao diện bỏ bước 2 và phần soát giao diện.
 
@@ -169,5 +169,5 @@ Bị chặn nhầm thì sửa mẫu trong `block-secrets.sh`, không tắt hook.
 
 - `deny` áp cho tool của Claude và các lệnh đọc file quen thuộc như `cat`. Script tự mở file vẫn đọc được, nên đây là lớp chống nhầm, không phải ranh giới bảo mật.
 - Hook chỉ nhận key có tiền tố riêng: AWS, GitHub, GitLab, Anthropic, OpenAI, Google, Slack, Stripe, npm và private key. Mật khẩu, connection string và token không có tiền tố thì không bắt được.
-- Hook duyệt chỉ chặn lúc gọi agent mới. Tiếp tục một agent đang chạy dở (resume) thì không bị chặn, và nhật ký duyệt nằm riêng ở từng máy: đổi máy giữa chừng thì phải gõ `duyệt` lại.
+- Hook duyệt chỉ chặn lúc gọi agent mới. Tiếp tục một agent đang chạy dở (resume) thì không bị chặn, và nhật ký duyệt nằm riêng ở từng máy: đổi máy giữa chừng thì phải gõ `APPROVED` lại.
 - Thread cloud của Project không áp dụng permission, hook, `env` trong `settings.json` và server trong `.mcp.json` của repo. Trên cloud, dùng connector thay cho `.mcp.json`.

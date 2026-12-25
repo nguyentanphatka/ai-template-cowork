@@ -36,7 +36,7 @@
         ]
       },
       {
-        "matcher": "Agent|Task",
+        "matcher": "Agent|Task|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
