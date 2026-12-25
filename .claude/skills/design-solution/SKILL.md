@@ -4,7 +4,7 @@ description: Thiết kế giải pháp, so sánh phương án và chia task, ch�
 
 ## 1. Tìm hiểu
 
-- Đọc `.claude/stack.md` và code liên quan. Không đoán cấu trúc dự án.
+- Đọc `.claude/stack.md`, code liên quan, và `docs/design.md` nếu có UI. Không đoán cấu trúc dự án.
 - Stack chưa chọn: đề xuất một stack, ưu tiên bộ có sẵn trong `stacks/`, và hỏi người dùng.
 - Dùng API bên ngoài: tra tài liệu hiện hành, không dựa vào trí nhớ.
 - Sửa lỗi: xác định nguyên nhân gốc trước khi đề xuất cách sửa.

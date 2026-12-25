@@ -12,8 +12,10 @@ stacks/                    # các bộ tech để chọn
   settings.json            # permission và hook
   rules/core.md            # quy tắc chung và quy tắc secret, không phụ thuộc tech
   skills/feature/          # điều phối cả đội làm một tính năng
+  skills/design-ui/        # chọn hướng giao diện, ghi docs/design.md
   skills/<skill của vai>/  # quy trình làm việc của từng vai
-  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc
+  agents/                  # đội coworker: ba, tech-lead, dev, code-reviewer, qc, ui-reviewer
+  design-history.md        # hướng giao diện đã dùng ở các dự án, để không lặp lại
   hooks/                   # chặn ghi key thật vào code hoặc lệnh
 ```
 
@@ -21,20 +23,39 @@ stacks/                    # các bộ tech để chọn
 
 | Vai | Skill | Việc | Sửa code |
 |---|---|---|---|
-| Bạn | | Đưa yêu cầu, duyệt phương án, merge | |
+| Bạn | | Đưa yêu cầu, chọn hướng giao diện, duyệt phương án, merge | |
 | `ba` | `write-requirements` | Phạm vi, tiêu chí nghiệm thu | Không |
 | `tech-lead` | `design-solution` | Giải pháp, chia task | Không |
 | `dev` | `implement-task` | Code, test | Có |
 | `code-reviewer` | `review-checklist` | Soát lỗi, bảo mật, độ đơn giản | Không |
-| `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu | Không |
+| `qc` | `test-acceptance` | Kiểm thử theo tiêu chí nghiệm thu, chụp màn hình | Không |
+| `ui-reviewer` | `ui-review` | Soát giao diện qua ảnh chụp theo `docs/design.md` | Không |
 
-Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, **bạn merge**. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
+Gõ `/feature <mô tả>` để chạy cả luồng: BA, **bạn duyệt yêu cầu**, Tech Lead, **bạn duyệt thiết kế**, Dev, Reviewer cùng QC, UI Reviewer nếu có giao diện, **bạn merge**. BA và Tech Lead hỏi lại khi chưa rõ, rồi trình lại cách hiểu để bạn xác nhận trước khi giao xuống vai sau. Dev, Reviewer và QC không hỏi bạn: vướng yêu cầu thì hỏi BA, vướng kỹ thuật thì hỏi Tech Lead. Bàn giao được ghi trong `docs/tasks/`.
 
 **Agent** giữ vai, quyền và ai hỏi ai. **Skill** giữ quy trình và mẫu kết quả, nên sửa cách làm việc thì sửa skill. Có thể gọi thẳng skill trong phiên chính, ví dụ `/write-requirements thêm đăng nhập`.
 
 Gọi riêng một vai: `@agent-qc kiểm tra lại luồng đăng nhập`.
 
 `code-reviewer` và `qc` có quyền chạy Bash để xem diff và chạy test, nên việc không sửa file của hai vai này dựa vào chỉ dẫn, không bị chặn cứng.
+
+## Giao diện web
+
+1. **Một lần mỗi dự án:** `/design-ui` hỏi tham chiếu và nội dung thật, đưa 3 hướng, bạn chọn. Kết quả nằm trong `docs/design.md`. `/feature` tự gọi bước này khi tính năng có UI mà chưa có file.
+2. **Mỗi tính năng có UI:** `qc` chạy app và chụp ở 375, 768, 1440. `ui-reviewer` xem ảnh rồi đối chiếu `docs/design.md`. Lỗi cần thao tác mới thấy thì `qc` tái hiện, chỉ lỗi đã xác nhận mới giao Dev.
+
+`ui-reviewer` không có Bash, Edit hay Write nên không sửa được file.
+
+Dự án web cần cài Playwright một lần. Dự án không dùng Node vẫn cần `package.json` cho bước này:
+
+```bash
+npm install -D playwright
+npx playwright install chromium
+```
+
+Chống lặp giao diện dựa vào ba chỗ: tham chiếu thật bạn đưa vào, danh sách cấm trong skill `design-ui`, và `.claude/design-history.md`. Sau mỗi dự án, chép dòng mới trong `design-history.md` về repo template. Không chép thì lần cập nhật template sau sẽ ghi đè mất dòng đó.
+
+Skill ngoài như `frontend-design` là tuỳ chọn. Có cài thì `design-ui` tự dùng. Không cài nhiều skill thiết kế cùng lúc vì chỉ dẫn của chúng mâu thuẫn nhau.
 
 ## Chọn hoặc đổi tech
 
