@@ -206,6 +206,10 @@ Không commit `.env`, `~/.claude.json` hay `.claude/settings.local.json`.
 
 Bị chặn nhầm thì sửa mẫu trong `block-secrets.sh`, không tắt hook.
 
+## User instruction (ghi chú)
+
+Mẫu instruction cá nhân nằm ở [docs/user-instruction.md](docs/user-instruction.md), chỉ để tham khảo. Claude không tự nạp file này; muốn dùng thì tự chép vào `~/.claude/CLAUDE.md`.
+
 ## Giới hạn
 
 - `deny` áp cho tool của Claude và các lệnh đọc file quen thuộc như `cat`. Script tự mở file vẫn đọc được, nên đây là lớp chống nhầm, không phải ranh giới bảo mật.
