@@ -37,6 +37,13 @@ Ví dụ: `[2/6] D2 cấu hình crawl · xong · test 12/12, b726cd3 · tiếp: 
 
 Báo cáo cuối mở đầu bằng 3 dòng: **Kết quả**, **Số đo**, **Còn lại**. Chưa chạy thì ghi "chưa chạy", không đoán.
 
+**Lệnh chạy nền** không được để khung trống:
+
+- `description` ghi vai, việc, xong khi nào, ví dụ `QC: đo /me và trang truyện, khoảng 1 phút`.
+- Dòng đầu in: `[vai] đang chạy gì · để làm gì · xong khi nào · bấm Stop thì mất gì`.
+- Nhiều bước thì mỗi bước in một dòng có số đo, tối đa khoảng một dòng mỗi 10 giây. Log chi tiết ghi ra file.
+- Dòng cuối in kết quả một câu và đường dẫn file.
+
 ## Sửa template
 
 Template gồm `CLAUDE.md`, mọi thứ trong `.claude/` (trừ `stack.md` và `design-history.md`) và `.github/workflows/feature-pr.yml`.
