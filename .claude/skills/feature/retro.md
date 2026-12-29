@@ -1,6 +1,6 @@
 # Retro sau mỗi tính năng
 
-Mỗi tính năng có một file `docs/retro/<ten-ngan>.md`, kể cả tính năng bị bỏ giữa chừng. **Mỗi lúc chỉ có một PR retro đang mở.** Đang có thì cập nhật vào PR đó, không có mới mở PR mới. Không hỏi trên chat. Người dùng xem và merge khi thấy cần, không merge thì template giữ nguyên.
+Mỗi tính năng, hoặc mỗi đợt việc nhỏ, có một file `docs/retro/<ten-ngan>.md`, kể cả tính năng bị bỏ giữa chừng. **Mỗi lúc chỉ có một PR retro đang mở.** Đang có thì cập nhật vào PR đó, không có mới mở PR mới. Không hỏi trên chat. Người dùng xem và merge khi thấy cần, không merge thì template giữ nguyên.
 
 ## Cách làm
 
@@ -16,7 +16,9 @@ Mỗi tính năng có một file `docs/retro/<ten-ngan>.md`, kể cả tính nă
    | Đã merge, hoặc chưa có PR nào | `git fetch origin && git switch -c retro/<ten-ngan> origin/main` |
    | Đóng, không merge | Tạo nhánh mới từ `main`, rồi chỉ lấy lại số liệu: `git fetch origin pull/<số>/head && git checkout FETCH_HEAD -- docs/retro`. Phần sửa template trong PR đó đã bị từ chối, không đề xuất lại nếu không có bằng chứng mới |
 
-2. **Đếm từ file task** (`git show feature/<ten-ngan>:docs/tasks/<ten-ngan>.md`) và ghi `docs/retro/<ten-ngan>.md` theo mẫu 1. Mỗi con số phải có trích dẫn. Không đoán mức hài lòng qua giọng chat.
+   **Không có `gh`:** chạy `git fetch origin --prune && git branch -r --list 'origin/retro/*' --no-merged origin/main`. Không ra nhánh nào thì coi như đã merge hoặc chưa có. Còn nhánh thì git không cho biết PR đang mở, đã đóng hay đã squash: hỏi người dùng một câu bằng nút, và nhờ dán góp ý trên PR nếu có. Rồi làm theo bảng.
+
+2. **Đếm từ file task** (`git show feature/<ten-ngan>:docs/tasks/<ten-ngan>.md`) và ghi `docs/retro/<ten-ngan>.md` theo mẫu 1. Mỗi con số phải có trích dẫn. Không đoán mức hài lòng qua giọng chat. Số vòng sửa lấy từ `### Sổ vòng sửa`.
 
 3. **So với các file khác trong `docs/retro/`** để biết vấn đề đã gặp chưa, và lần sửa đã merge trước đó có đỡ thật không. Không đỡ thì đề xuất gỡ ra.
 
@@ -27,7 +29,7 @@ Mỗi tính năng có một file `docs/retro/<ten-ngan>.md`, kể cả tính nă
    | BA không hỏi | Thêm vào bảng rà của BA |
    | Hỏi rồi vẫn hiểu sai | Sửa cách trình lại ý hiểu |
    | Có rule mà không theo | Chặn bằng hook hoặc kiểm tra GitHub, không viết thêm chữ |
-   | Chưa có rule | Thêm rule. Trùng với rule đang có thì sửa rule đó, bỏ câu nào theo mục "Sửa template" của `core.md` |
+   | Chưa có rule | Thêm rule. Trùng với rule đang có thì sửa rule đó, bỏ câu nào theo `sua-template.md` cùng thư mục |
    | Người dùng đổi ý | Không sửa |
    | Lỗi code | Không sửa template, trừ khi vai kiểm bỏ sót |
 
@@ -37,7 +39,9 @@ Mỗi tính năng có một file `docs/retro/<ten-ngan>.md`, kể cả tính nă
    gh api -X PATCH repos/<owner>/<repo>/pulls/<số> -F body=@docs/tasks/<ten-ngan>/retro-pr.md
    ```
 
-   Chưa có PR thì mở như mục "Mở PR" của `SKILL.md`, tiêu đề `Retro: đề xuất cải thiện`. Xong thì quay lại nhánh tính năng.
+   Chưa có PR thì mở theo `mo-pr.md`, tiêu đề `Retro: đề xuất cải thiện`. Xong thì quay lại nhánh tính năng.
+
+   **Không có `gh`:** PR đang mở thì push là đủ để cập nhật file. Mô tả thì ghi các dòng mới vào `retro-pr.md`, đưa đường dẫn và link PR để người dùng tự dán thêm, dặn giữ những ô họ đã điền.
 
 Chỉ ghi con số và câu trích ngắn. Không ghi dữ liệu khách hàng, key hay thông tin nội bộ.
 
