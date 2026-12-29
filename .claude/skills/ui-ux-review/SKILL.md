@@ -6,9 +6,14 @@ Trả lời câu hỏi **"giao diện chạy thật có đạt chuẩn UI/UX kh�
 
 **Chức năng loại `migration`:** so hai bản theo `.claude/skills/migrate-ui/SKILL.md`, khác là lỗi. Lỗi có sẵn ở bản cũ thì ghi vào Ý để sau, không tính là lỗi.
 
+**Kiểm lại hẹp**, khi được gọi lại sau vòng sửa: chỉ chụp, đo và soát màn hình có lỗi đã báo, cùng màn hình và AC dùng chung file vừa sửa. Test tự động vẫn chạy hết.
+
 ## 1. Chụp và đo
 
 Viết `docs/tasks/<ten-ngan>/man-hinh.mjs`, mỗi dòng một màn hình hoặc trạng thái: `{ ten, duong, lam: async (page) => {} }`. Đủ bình thường, rỗng, lỗi, menu mở, nội dung dài có dấu tiếng Việt.
+
+- Việc lớn: chỉ soát màn hình của Phần được giao và các phần đã xong, theo cột phần trong Bảng màn hình, không có bảng thì theo AC của phần. Màn hình của phần sau không tính là thiếu, kể cả thành phần của phần sau trên màn hình đang soát.
+- Màn hình của việc đang chờ duyệt Bổ sung thì ghi "chờ Bổ sung", của việc đã duyệt tách thì ghi "đã tách", không tính là lỗi.
 
 ```bash
 node .claude/skills/ui-ux-review/scripts/do-ui.mjs docs/tasks/<ten-ngan>/man-hinh.mjs http://localhost:3000 docs/tasks/<ten-ngan>/anh
@@ -25,7 +30,7 @@ Script chụp ở 375, 768, 1440 và đo: tràn ngang, vùng chạm dưới 44px
 - **Đồng nhất:** cùng một việc thì cùng kiểu nút, form, khoảng cách, cách gọi tên. Tìm trong code giá trị không lấy từ `docs/design/tokens.css`.
 - **Phản hồi:** câu lỗi nói chuyện gì xảy ra và làm gì tiếp, nằm cạnh chỗ sai, không mất dữ liệu đã nhập.
 
-Chưa chắc luật thì tra: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<từ khoá tiếng Anh>" --domain ux`.
+Chưa chắc luật thì dùng Grep tra một từ khoá tiếng Anh, ví dụ `focus`, trong `.claude/skills/ui-ux-pro-max/data/ux-guidelines.csv`: `output_mode` là `content`, bật `-i`, `head_limit` là 5.
 
 ## Kết quả
 
@@ -37,3 +42,8 @@ Chưa chắc luật thì tra: `python3 .claude/skills/ui-ux-pro-max/scripts/sear
   - **Nên sửa:** thiếu trạng thái, lỗi tiếp cận, vùng chạm nhỏ, không đồng nhất.
   - **Góp ý:** sở thích, không có luật nào bị vi phạm.
 - **Chưa kiểm được:** nêu lý do.
+- **Đếm lỗi:** nặng X, nhẹ Y. Quy mức theo `.claude/rules/core.md`.
+
+## Tự kiểm
+
+- Đã mở xem từng ảnh, không chỉ đọc số đo của script.
