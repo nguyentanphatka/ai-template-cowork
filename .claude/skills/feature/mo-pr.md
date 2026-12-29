@@ -1,14 +1,29 @@
 # Mở PR
 
+**AI tự tạo PR, người dùng chỉ kiểm và merge.** Áp dụng cho PR tính năng, PR retro và PR sửa template.
+
 Thứ tự: commit và push nhánh tính năng, làm retro theo `retro.md` cùng thư mục, rồi mở PR tính năng. Retro phải push trước, vì GitHub báo đỏ PR tính năng khi thiếu file retro.
+
+## Tìm `gh` trước
+
+Gõ `gh` không chạy chưa phải là máy không có: trên Windows `gh` hay nằm ngoài PATH. Chạy đoạn này ở đầu **mỗi** lệnh Bash có dùng `gh`, vì PATH không giữ sang lệnh sau:
+
+```bash
+export PATH="$PATH:/c/Program Files/GitHub CLI:$HOME/AppData/Local/Programs/GitHub CLI:$HOME/AppData/Local/Microsoft/WinGet/Links:/opt/homebrew/bin:/usr/local/bin"
+gh auth status >/dev/null 2>&1; echo "gh: $?"   # 0 dùng được, 127 chưa cài, số khác là chưa đăng nhập
+```
+
+Sau đó gọi `gh ...` như thường. **Không gọi bằng đường dẫn đầy đủ:** luật cấm merge trong `settings.json` chỉ khớp lệnh bắt đầu bằng `gh`.
+
+## Tạo PR
 
 Ghi nội dung PR vào `docs/tasks/<ten-ngan>/pr.md` rồi chọn cách mở:
 
 | Môi trường | Cách mở |
 |---|---|
-| Có `gh` | Lệnh 1 |
+| `gh: 0` | Lệnh 1 |
 | Phiên cloud, lệnh 1 báo 403 vì chặn GraphQL | Lệnh 2, dùng REST |
-| Không có `gh` | Push rồi đưa link ở mục dưới |
+| `gh` chưa cài hoặc chưa đăng nhập, sau khi đã tìm như trên | Theo mục "Khi không dùng được `gh`" |
 
 ```bash
 # Lệnh 1
@@ -19,7 +34,18 @@ gh api repos/<owner>/<repo>/pulls -f title="<tiêu đề>" -f head=<nhánh> -f b
 
 PR nhắm vào nhánh khác `main` thì thay chữ `main` trong lệnh hoặc trong link.
 
-## Khi không có `gh`
+Tạo xong thì kiểm PR có thật rồi mới báo link:
+
+```bash
+gh pr view <nhánh> --json number,url,state,mergeable
+gh pr checks <nhánh>
+```
+
+Phiên cloud thì dùng `gh api repos/<owner>/<repo>/pulls/<số>`. Check báo đỏ thì sửa, không chuyển cho người dùng.
+
+## Khi không dùng được `gh`
+
+Chỉ tới đây khi đã tìm như trên.
 
 1. Lấy `<owner>/<repo>` từ `git remote get-url origin`.
 2. Đưa người dùng link sau, tiêu đề đã mã hoá URL:
@@ -27,6 +53,7 @@ PR nhắm vào nhánh khác `main` thì thay chữ `main` trong lệnh hoặc tr
    `https://github.com/<owner>/<repo>/compare/main...<nhánh>?quick_pull=1&title=<tiêu đề>`
 3. Đưa đường dẫn đầy đủ của `pr.md`, nhờ người dùng dán nội dung vào ô mô tả rồi bấm tạo PR.
 4. Báo rõ **PR chưa được tạo**, đang chờ người dùng bấm. PR retro cũng đưa link như vậy.
+5. Nói rõ máy thiếu gì và một lệnh để lần sau AI tự tạo được: chưa cài thì `winget install GitHub.cli` rồi `gh auth login`, chưa đăng nhập thì chỉ `gh auth login`. Không tự cài.
 
 ## Nội dung PR
 

@@ -4,7 +4,7 @@ Mỗi tính năng, hoặc mỗi đợt việc nhỏ, có một file `docs/retro/
 
 ## Cách làm
 
-1. **Tìm PR retro:**
+1. **Tìm PR retro**, sau khi tìm `gh` theo `mo-pr.md`:
 
    ```bash
    gh api "repos/<owner>/<repo>/pulls?state=all&per_page=100" --jq '.[] | select(.head.ref | startswith("retro/")) | {number, state, merged_at, branch: .head.ref, body}'
@@ -16,7 +16,7 @@ Mỗi tính năng, hoặc mỗi đợt việc nhỏ, có một file `docs/retro/
    | Đã merge, hoặc chưa có PR nào | `git fetch origin && git switch -c retro/<ten-ngan> origin/main` |
    | Đóng, không merge | Tạo nhánh mới từ `main`, rồi chỉ lấy lại số liệu: `git fetch origin pull/<số>/head && git checkout FETCH_HEAD -- docs/retro`. Phần sửa template trong PR đó đã bị từ chối, không đề xuất lại nếu không có bằng chứng mới |
 
-   **Không có `gh`:** chạy `git fetch origin --prune && git branch -r --list 'origin/retro/*' --no-merged origin/main`. Không ra nhánh nào thì coi như đã merge hoặc chưa có. Còn nhánh thì git không cho biết PR đang mở, đã đóng hay đã squash: hỏi người dùng một câu bằng nút, và nhờ dán góp ý trên PR nếu có. Rồi làm theo bảng.
+   **Không dùng được `gh`** dù đã tìm: chạy `git fetch origin --prune && git branch -r --list 'origin/retro/*' --no-merged origin/main`. Không ra nhánh nào thì coi như đã merge hoặc chưa có. Còn nhánh thì git không cho biết PR đang mở, đã đóng hay đã squash: hỏi người dùng một câu bằng nút, và nhờ dán góp ý trên PR nếu có. Rồi làm theo bảng.
 
 2. **Đếm từ file task** (`git show feature/<ten-ngan>:docs/tasks/<ten-ngan>.md`) và ghi `docs/retro/<ten-ngan>.md` theo mẫu 1. Mỗi con số phải có trích dẫn. Không đoán mức hài lòng qua giọng chat. Số vòng sửa lấy từ `### Sổ vòng sửa`.
 
@@ -41,7 +41,7 @@ Mỗi tính năng, hoặc mỗi đợt việc nhỏ, có một file `docs/retro/
 
    Chưa có PR thì mở theo `mo-pr.md`, tiêu đề `Retro: đề xuất cải thiện`. Xong thì quay lại nhánh tính năng.
 
-   **Không có `gh`:** PR đang mở thì push là đủ để cập nhật file. Mô tả thì ghi các dòng mới vào `retro-pr.md`, đưa đường dẫn và link PR để người dùng tự dán thêm, dặn giữ những ô họ đã điền.
+   **Không dùng được `gh`** dù đã tìm: PR đang mở thì push là đủ để cập nhật file. Mô tả thì ghi các dòng mới vào `retro-pr.md`, đưa đường dẫn và link PR để người dùng tự dán thêm, dặn giữ những ô họ đã điền.
 
 Chỉ ghi con số và câu trích ngắn. Không ghi dữ liệu khách hàng, key hay thông tin nội bộ.
 

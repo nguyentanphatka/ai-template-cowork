@@ -31,13 +31,13 @@
 
 ## Báo tiến độ
 
-Vai được giao việc in **một dòng, tối đa khoảng 30 từ**, khi bắt đầu, xong mỗi task hoặc nhóm kiểm, và khi vướng. Giữa các mốc không kể thêm.
+Vai được giao việc in **một dòng, tối đa 30 từ**, khi bắt đầu, xong mỗi task hoặc nhóm kiểm, khi vướng. Giữa các mốc không kể thêm.
 
 `[xong/tổng] việc · xong|lỗi|vướng · số đo thật · tiếp: việc kế`
 
-Báo cáo cuối mở đầu bằng 3 dòng: **Kết quả**, **Số đo**, **Còn lại**. Chưa chạy thì ghi "chưa chạy", không đoán.
+Báo cáo cuối mở đầu bằng **Kết quả**, **Số đo**, **Còn lại**. Chưa chạy thì ghi "chưa chạy", không đoán.
 
-**Lệnh chạy nền:** `description` ghi vai, việc, xong khi nào. Dòng đầu in `[vai] đang chạy gì · để làm gì · xong khi nào · bấm Stop thì mất gì`. Mỗi bước in một dòng có số đo, cách nhau từ khoảng 10 giây. Dòng cuối in kết quả một câu và đường dẫn file log chi tiết.
+**Lệnh chạy nền:** `description`: vai, việc, xong khi nào. Dòng đầu: `[vai] đang chạy gì · để làm gì · xong khi nào · bấm Stop thì mất gì`. Mỗi bước một dòng có số đo, cách ít nhất 10 giây. Dòng cuối: kết quả, đường dẫn log.
 
 ## Sửa template
 
@@ -51,8 +51,9 @@ Template gồm `CLAUDE.md`, mọi thứ trong `.claude/` (trừ `stack.md` và `
 - Theo YAGNI, KISS, DRY.
 - Tính năng mới, việc nhỏ: skill `feature`. Refactor, sửa lỗi phức tạp, đổi schema: skill `design-solution`. Cả hai và thêm thư viện hoặc framework đều chờ `APPROVED` trước khi code.
 - Hết lỗi nặng: theo bước Bàn giao của skill `feature`, không hỏi lại. **Không tự merge**, không push thẳng vào `main`.
-- Giao diện theo loại ghi trong Tài liệu: `thiết kế` dùng skill `design-ui`, `docs/design.md`, `docs/design/tokens.css` nếu có; `migration` dùng skill `migrate-ui`.
-- **Sửa thẳng** (sửa chữ, lỗi một chỗ người dùng đã chỉ rõ): làm ngay, không gọi agent, không cần retro. Phải đoán ý thì không tính, hỏi lại.
+- **AI tự tạo PR** theo `mo-pr.md`, người dùng chỉ kiểm và merge. Hết cách mới nhờ họ tạo.
+- Giao diện theo loại trong Tài liệu: `thiết kế` dùng skill `design-ui`, `docs/design.md`, `docs/design/tokens.css` nếu có; `migration` dùng skill `migrate-ui`.
+- **Sửa thẳng** (sửa chữ, lỗi một chỗ người dùng chỉ rõ): làm ngay, không agent, không retro. Phải đoán ý thì không tính, hỏi lại.
 - Trước khi báo xong: chạy test, lint, build, nêu kết quả thật.
 
 ## Hết hạn mức giữa chừng

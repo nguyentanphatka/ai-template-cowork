@@ -218,7 +218,7 @@ Cần Claude Code từ 2.1.295 và Git. Trên Windows cần thêm Git Bash vì h
 
 Tuỳ chọn, thiếu vẫn chạy được:
 
-- **GitHub CLI** (`gh auth login`): để AI tự mở PR. Không có thì AI push nhánh rồi đưa link, bạn dán mô tả và bấm tạo PR.
+- **GitHub CLI** (`gh auth login`): để AI tự tạo PR, bạn chỉ kiểm và merge. AI tự tìm `gh` kể cả khi nó nằm ngoài PATH. Chưa cài hoặc chưa đăng nhập thì AI push nhánh rồi đưa link, bạn dán mô tả và bấm tạo PR.
 - **Python 3:** chỉ để chạy script tra cứu của `ui-ux-pro-max`.
 
 1. Clone repo dự án.
