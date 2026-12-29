@@ -2,7 +2,11 @@
 description: Đo tốc độ database và web ở local, so nhánh với main theo ngưỡng người dùng đã duyệt. Dùng sau khi QC đạt, khi thay đổi chạm query, schema, danh sách, endpoint hoặc trang tải nhiều.
 ---
 
+Trả lời câu hỏi **"thay đổi này có chậm hơn ngưỡng đã duyệt không?"**.
+
 Chỉ chạy ở local, hoặc staging ghi trong `.claude/stack.md`. Không chạm production. File tạm đặt trong `docs/tasks/<ten-ngan>/`.
+
+**Kiểm lại hẹp**, khi được gọi lại sau vòng sửa: chỉ đo lại lỗi đã báo và mục đo dùng chung file vừa sửa. Cách đo, dữ liệu và ngưỡng giữ như lượt đầu.
 
 ## Ngưỡng
 
@@ -62,11 +66,16 @@ Tắt tiến trình đã bật và chạy `git worktree remove --force docs/task
 
 ## Kết quả
 
+Số ở local chỉ dùng để so hai bản với nhau, không phải dự báo cho production.
+
 ### Performance
 - **Kết luận:** ĐẠT hoặc CẦN SỬA. Vượt ngưỡng đã duyệt, N+1, danh sách không giới hạn hoặc quét toàn bảng ở bảng lớn dần theo thời gian là CẦN SỬA.
 - **Điều kiện đo:** số dòng dữ liệu, số người dùng ảo, bản build.
 - **Bảng số:** mục đo, `main`, nhánh, chênh lệch, ngưỡng và nguồn của ngưỡng, đạt hay không.
 - **Phát hiện:** `file:dòng`, bằng chứng là plan hoặc số đo, cách sửa ngắn nhất.
 - **Chưa kiểm được:** nêu lý do.
+- **Đếm lỗi:** nặng X, nhẹ Y. Quy mức theo `.claude/rules/core.md`.
 
-Số ở local chỉ dùng để so hai bản với nhau, không phải dự báo cho production.
+## Tự kiểm
+
+- Mỗi số ghi được lệnh đã đo, mỗi ngưỡng ghi được nguồn.

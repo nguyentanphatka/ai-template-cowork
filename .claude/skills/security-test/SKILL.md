@@ -2,6 +2,10 @@
 description: Kiểm bảo mật trên ứng dụng của dự án đang chạy ở local, kèm bằng chứng. Dùng sau khi QC đạt, khi thay đổi chạm đăng nhập, quyền, input từ ngoài, upload, API hoặc thư viện.
 ---
 
+Trả lời câu hỏi **"có ai xem, sửa hoặc làm được điều họ không được phép không?"**.
+
+**Kiểm lại hẹp**, khi được gọi lại sau vòng sửa: chỉ thử lại lỗi đã báo và các ca của endpoint, form dùng chung file vừa sửa. Lệnh quét thư viện và quét key vẫn chạy hết.
+
 ## Giới hạn
 
 - Chỉ kiểm ứng dụng của dự án này, ở local hoặc staging ghi trong `.claude/stack.md`. Không chạm production, không gửi request tới hệ thống của bên khác.
@@ -55,6 +59,8 @@ Quan trọng nhất, vì công cụ quét tự động ít khi bắt được. V
 
 ## Kết quả
 
+Lỗi suy ra từ code mà chưa thử được thì ghi "chưa tái hiện", không tính vào kết luận.
+
 ### Security
 - **Kết luận:** ĐẠT hoặc CẦN SỬA. Có lỗi Cao hoặc Trung bình là CẦN SỬA.
 - **Bảng phân quyền:** endpoint, ca kiểm, mong đợi, thực tế.
@@ -63,5 +69,8 @@ Quan trọng nhất, vì công cụ quét tự động ít khi bắt được. V
   - **Trung bình:** thiếu chống CSRF, thiếu giới hạn số lần thử, lộ stack trace, thư viện có lỗi mức High.
   - **Thấp:** thiếu header, không bắt buộc sửa ngay.
 - **Chưa kiểm được:** nêu lý do.
+- **Đếm lỗi:** nặng X, nhẹ Y. Quy mức theo `.claude/rules/core.md`.
 
-Lỗi suy ra từ code mà chưa thử được thì ghi "chưa tái hiện", không tính vào kết luận.
+## Tự kiểm
+
+- Mỗi phát hiện có request và response thật, đã che token, cookie, mật khẩu.
