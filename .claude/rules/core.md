@@ -27,6 +27,16 @@
 | **Bắt buộc:** không làm thì một AC đã duyệt không đạt được | Dev làm **phần tối thiểu**, gom một chỗ, ghi ngay vào Phần tạm: làm gì, AC nào cần, file nào, giới hạn, nếu sai hoặc để nguyên thì mất gì |
 | **Phải dừng**, dù là bắt buộc: tốn tiền hoặc dịch vụ trả phí; xoá dữ liệu thật hoặc đổi cấu trúc dữ liệu đang có; đổi kiến trúc, công nghệ, database, API hoặc thêm thư viện; nới lỏng bảo mật, phân quyền | Không làm cả phần tối thiểu. Trả về câu hỏi |
 
+## Báo tiến độ
+
+Vai được giao việc in **một dòng, tối đa khoảng 30 từ**, khi bắt đầu, khi xong mỗi task hoặc nhóm kiểm, và khi vướng. Giữa các mốc không kể thêm.
+
+`[xong/tổng] việc · xong|lỗi|vướng · số đo thật · tiếp: việc kế`
+
+Ví dụ: `[2/6] D2 cấu hình crawl · xong · test 12/12, b726cd3 · tiếp: D3`
+
+Báo cáo cuối mở đầu bằng 3 dòng: **Kết quả**, **Số đo**, **Còn lại**. Chưa chạy thì ghi "chưa chạy", không đoán.
+
 ## Sửa template
 
 Template gồm `CLAUDE.md`, mọi thứ trong `.claude/` (trừ `stack.md` và `design-history.md`) và `.github/workflows/feature-pr.yml`.
