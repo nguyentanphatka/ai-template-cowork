@@ -92,6 +92,14 @@ Kiểm trước khi giao: Tài liệu, và Giao diện nếu cần bản nháp, 
 
 Chỉ chạy nhiều `dev` song song khi các task không đụng chung file.
 
+## Báo người dùng khi gọi agent
+
+- `description` của lời gọi ghi vai, việc và số bước, ví dụ `Dev: crawl 18180, 6 task`.
+- Lời giao việc liệt kê các mốc để agent đếm `[xong/tổng]`.
+- Gọi xong: mỗi agent một dòng gồm vai, việc, số mốc, xong thì tới bước nào.
+- Agent trả về: tối đa 3 dòng gồm kết quả, số đo, bước tiếp. Không chép báo cáo.
+- Người dùng hỏi tiến độ: xem commit và file mới, không đọc log của agent.
+
 ## Phát sinh khi đang làm
 
 Phân loại theo bảng trong `.claude/rules/core.md`. Loại phải dừng: `tech-lead` đưa phương án, `ba` trình thành `## Bổ sung N (Chờ duyệt)`, chờ `APPROVED`. Trong lúc chờ, Dev làm tiếp phần không liên quan. Bổ sung đã duyệt được dùng thay cho chỗ tương ứng trong Tài liệu.
