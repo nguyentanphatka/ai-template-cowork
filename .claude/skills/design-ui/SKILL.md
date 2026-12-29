@@ -2,6 +2,8 @@
 description: Thiết kế giao diện. Chọn hướng cho dự án (docs/design.md), rồi thiết kế luồng và màn hình cho từng tính năng bằng bản nháp HTML kèm ảnh. Dùng khi có màn hình mới, đổi luồng, hoặc dự án web chưa có docs/design.md.
 ---
 
+Skill này trả lời: **người dùng làm việc đó trên màn hình thế nào?**
+
 Người dùng duyệt **bằng ảnh**, không bằng mô tả. Bản nháp là HTML tĩnh với nội dung thật, không phải code của ứng dụng.
 
 Chỉ thiết kế chức năng ghi loại `thiết kế` trong Tài liệu. Loại `migration` không phải việc của bạn: dừng và báo lại.
@@ -14,7 +16,7 @@ Chỉ thiết kế chức năng ghi loại `thiết kế` trong Tài liệu. Lo�
 
 **Chỉ sáng tạo phong cách mới khi Tài liệu ghi người dùng muốn vậy.** Web đang có thì dùng lại đúng màu, chữ, khoảng cách, thành phần của nó.
 
-**Luôn tra `ui-ux-pro-max`** cho từng thành phần chính: form, bảng, biểu đồ, điều hướng, trạng thái lỗi và rỗng. Nó chỉ gợi ý, thứ tự ưu tiên ghi trong skill đó.
+**Luôn tra `ui-ux-pro-max`** bằng Grep cho từng thành phần chính: form, bảng, biểu đồ, điều hướng, trạng thái lỗi và rỗng. Nó chỉ gợi ý, thứ tự ưu tiên ghi trong skill đó.
 
 Điều Tài liệu không nói mà bản nháp phải chọn thì liệt kê ra cho người dùng thấy, không giấu.
 
@@ -58,6 +60,8 @@ Mục "Cấm" chép từ danh sách dưới, bỏ mục người dùng đã yêu
 
 ## B. Màn hình cho tính năng
 
+Việc lớn thì dựng đủ màn hình của **mọi phần** trong Kế hoạch, vì người dùng chỉ duyệt bản nháp một lần.
+
 1. **Luồng trước, màn hình sau.** Viết từng bước người dùng làm, từ điểm vào tới khi xong việc. Bỏ bước nào được thì bỏ.
 2. **Mỗi màn hình một việc chính.** Ghi rõ việc đó, rồi mới sắp xếp: thứ cần cho việc chính nổi nhất, thứ hiếm dùng thì ẩn bớt.
 3. **Dựng HTML** trong `docs/design/<ten-ngan>/<man-hinh>.html`, dùng `../tokens.css`. Không viết cứng màu, font hay khoảng cách. Dùng lại thành phần đã có ở màn hình khác.
@@ -79,7 +83,7 @@ Ai dùng, việc chính, hoàn cảnh dùng, và điều gì quyết định cá
 
 ### Giao diện
 - **Luồng:** từng bước, điểm vào, điểm kết thúc.
-- **Bảng màn hình:** màn hình, trạng thái, file HTML, ảnh, AC đáp ứng.
+- **Bảng màn hình:** màn hình, thuộc phần nào (`P1`, `P2`, việc lớn mới có), trạng thái, file HTML, ảnh, AC đáp ứng.
 - **Quyết định chính:** 2 tới 4 lựa chọn quan trọng, lý do, phương án đã bỏ.
 - **Điều bản nháp tự chọn:** chỗ Tài liệu không nói mà bạn phải chọn, lý do, có theo gợi ý nào của `ui-ux-pro-max` không. Ghi "không" nếu không có. Ra ngoài phạm vi Tài liệu thì không được chọn, hỏi BA.
 - **Dữ liệu cần:** mỗi màn hình cần trường nào, lọc, sắp xếp, phân trang ra sao. Tech Lead dùng mục này để viết hợp đồng API.
